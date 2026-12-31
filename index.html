@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TRIVOZ · Demo</title>
+<style>
+:root{--purple:#6C20D8;--dark:#24075C;--violet:#9B5DE5;--pink:#FF3D9A;--turq:#20D6D2;--blue:#3478F6;--yellow:#FFD447;--lav:#F3E8FF;--ink:#25213A;--muted:#6b6480;--line:#EDE3FB}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--lav);color:var(--ink);min-height:100vh}
+button,input,select{font:inherit}
+h1{font-size:1.6rem;color:var(--dark);margin:.4rem 0}
+h2{font-size:1.2rem;color:var(--dark);margin:1.2rem 0 .6rem}
+h3{margin:.2rem 0 .4rem;color:var(--dark)}
+p{line-height:1.5;margin:.4rem 0}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.muted-block{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+
+/* Logotipo */
+.logo{display:flex;align-items:center;gap:8px}
+.logo.col{flex-direction:column;text-align:center;gap:4px}
+.wordmark{display:flex;align-items:center;font-weight:900;letter-spacing:-.02em;line-height:1;color:var(--dark)}
+.wordmark .globe{margin:0 .04em;flex-shrink:0}
+.tagline{color:var(--turq);font-weight:800}
+
+/* Bienvenida */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;background:linear-gradient(160deg,#24075C 0%,#6C20D8 50%,#3478F6 100%)}
+.hero .wordmark{color:#fff}
+.pill{background:rgba(255,255,255,.2);border-radius:999px;padding:6px 16px;font-weight:800;margin:16px 0 20px}
+.hero-box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:24px;padding:20px;width:100%;max-width:360px}
+.note{font-size:.8rem;opacity:.9;margin-top:14px}
+.monuments{font-size:1.6rem;letter-spacing:.4em;margin-top:18px}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:16px;padding:12px 18px;font-weight:800;cursor:pointer;transition:filter .15s}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--purple);color:#fff;box-shadow:0 8px 20px -10px rgba(108,32,216,.7)}
+.btn-yellow{background:var(--yellow);color:var(--dark)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-ghost{background:transparent;color:var(--purple);padding-left:6px;padding-right:6px}
+.btn-danger{background:#fff;color:#b91c1c;border:2px solid #fecaca}
+.btn-small{padding:8px 12px;font-size:.85rem;border-radius:12px}
+.wide{width:100%}
+
+/* Estructura */
+.page{max-width:960px;margin:0 auto;padding:16px 16px 120px}
+.narrow{max-width:520px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px -14px rgba(36,7,92,.25)}
+.soft{background:#faf5ff}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grow{flex:1;min-width:0}
+.profile{display:flex;align-items:center;gap:16px}
+.topbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--purple);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1rem}
+.avatar.big{width:64px;height:64px;border-radius:20px;font-size:1.6rem;cursor:default}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr)}
+.bottomnav button{background:none;border:none;padding:10px 2px;color:var(--muted);font-size:.72rem;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.bottomnav button span{font-size:1.25rem}
+.bottomnav button.active{color:var(--purple)}
+.flash{padding:12px 14px;border-radius:16px;margin-bottom:12px;font-weight:700}
+.flash-error{background:#fee2e2;color:#991b1b}
+.flash-success{background:#dcfce7;color:#166534}
+.flash-info{background:var(--lav);color:var(--dark)}
+
+/* Inicio */
+.progress-card{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.ring{position:relative;width:100px;height:100px;flex-shrink:0}
+.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--dark);font-size:1.1rem}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{border:none;border-radius:24px;padding:16px;min-height:130px;text-align:left;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:10px;box-shadow:0 12px 24px -14px rgba(36,7,92,.5)}
+.tile-text{display:block}
+.tile b{display:block;font-size:1rem}
+.tile small{display:block;opacity:.9}
+.ico{font-size:1.8rem}
+.t-purple{background:linear-gradient(135deg,#6C20D8,#9B5DE5)}
+.t-pink{background:linear-gradient(135deg,#FF3D9A,#ff7ab8)}
+.t-turq{background:var(--turq);color:var(--dark)}
+.t-yellow{background:var(--yellow);color:var(--dark)}
+
+/* Academia */
+.lesson-item{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.num{width:42px;height:42px;border-radius:14px;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
+.badge-ok{background:#dcfce7;color:#166534;border-radius:999px;padding:4px 10px;font-weight:800;font-size:.8rem;white-space:nowrap}
+.badge{display:inline-block;background:var(--yellow);color:var(--dark);border-radius:999px;padding:6px 12px;font-weight:800;margin:4px 6px 4px 0}
+
+/* Formularios */
+.field{display:block;margin-bottom:14px}
+.field>span{display:block;font-weight:800;font-size:.9rem;margin-bottom:6px;color:var(--dark)}
+.field input:not([type=checkbox]),.field select{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #d8c4f5;background:#fff;font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid #d8c4f5;cursor:pointer;font-weight:700;user-select:none}
+.chip input{margin:0}
+.chip:has(input:checked){background:var(--purple);color:#fff;border-color:var(--purple)}
+
+/* Clase */
+.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;margin:10px 0}
+.step{white-space:nowrap;border:none;border-radius:12px;padding:8px 10px;background:var(--lav);color:var(--dark);font-weight:800;font-size:.8rem;cursor:pointer}
+.step.on{background:var(--yellow)}
+.step:disabled{opacity:.4;cursor:not-allowed}
+.tag{display:inline-block;background:var(--lav);color:var(--purple);font-weight:800;font-size:.75rem;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.tag-yellow{background:var(--yellow);color:var(--dark)}
+.tag-blue{background:#dbeafe;color:#1e40af}
+.lesson-controls{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
+.objective{font-size:1.05rem;background:var(--lav);border-radius:18px;padding:16px}
+.es{color:var(--purple);font-weight:700}
+.guide{color:var(--violet);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+.example{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;flex-wrap:wrap}
+.rule{background:#faf5ff;border-radius:18px;padding:14px;margin-bottom:10px}
+.rule code{display:inline-block;background:var(--dark);color:var(--turq);padding:4px 10px;border-radius:10px;font-weight:700;font-size:.85rem}
+.dark-box{background:var(--dark);color:#fff;border-radius:18px;padding:14px;margin-bottom:12px}
+.dark-box b{color:var(--turq)}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.vocab{border:1px solid var(--line);border-radius:18px;padding:12px}
+.vw{font-weight:900;font-size:1.1rem;color:var(--dark)}
+.exercise{border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.options{display:grid;gap:8px;margin-top:8px}
+.opt{text-align:left;background:#fff;border:2px solid #d8c4f5;border-radius:14px;padding:10px 12px;cursor:pointer;font-weight:700;color:var(--dark)}
+.opt.picked{background:var(--purple);border-color:var(--purple);color:#fff}
+.opt.ok{background:#dcfce7;border-color:#22c55e}
+.opt.bad{background:#fee2e2;border-color:#ef4444}
+.okText{color:#166534;font-weight:800}
+.badText{color:#b91c1c;font-weight:800}
+.scenario{background:var(--lav);color:var(--purple);font-weight:800;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.bubble{background:var(--lav);border-radius:18px;padding:12px;margin-bottom:8px}
+.reply{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8c4f5;border-radius:18px;padding:12px;margin-bottom:8px;cursor:pointer;color:var(--ink)}
+.reply small{display:block;color:var(--muted)}
+.reply.ok{border-color:#22c55e;background:#f0fdf4}
+.reply.bad{border-color:#ef4444;background:#fef2f2}
+.reply em{display:block;margin-top:6px;font-style:normal;color:var(--purple);font-weight:700}
+.score{border-radius:22px;padding:18px;color:#fff;text-align:center;margin-bottom:14px}
+.score.pass{background:linear-gradient(135deg,var(--purple),var(--violet))}
+.score.fail{background:#d97706}
+.score .pct{font-size:2.4rem;font-weight:900}
+.fb{border-radius:16px;padding:12px;margin-bottom:10px;border:1px solid}
+.fb.ok{background:#f0fdf4;border-color:#bbf7d0}
+.fb.bad{background:#fef2f2;border-color:#fecaca}
+.homework{background:#fff8d6;border-radius:18px;padding:14px;margin-top:12px}
+
+/* Calendario y progreso */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px}
+.day{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 2px;text-align:center}
+.day.today{border:2px solid var(--purple)}
+.day small{display:block;color:var(--purple);font-weight:800;font-size:.75rem}
+.day b{display:block;color:var(--dark)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--purple);margin-top:4px}
+.dot.done{background:#22c55e}
+.cal-item{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cal-item.today{border:2px solid var(--purple)}
+.date{width:56px;height:56px;border-radius:16px;background:var(--lav);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--dark);flex-shrink:0}
+.date b{font-size:1.2rem}
+.date small{font-size:.7rem;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px}
+.stat small{color:var(--muted);font-weight:700}
+.stat b{display:block;font-size:1.5rem;color:var(--dark)}
+.bar-row{display:grid;grid-template-columns:1.2fr 2fr 48px;gap:10px;align-items:center;margin-bottom:12px;font-size:.9rem}
+.bar{height:12px;background:var(--lav);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--turq));border-radius:999px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== TRIVOZ · Demo local ===== */
+const STORAGE_KEY = 'trivoz_demo_v1';
+const WEEK = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+const DAY_BY_INDEX = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+const STEPS = ['Objetivo', 'Teoría', 'Ejemplos', 'Vocabulario', 'Pronunciación', 'Ejercicios', 'Conversación', 'Evaluación', 'Resultado'];
+
+const LESSONS = [
+  {
+    id: 'en-a1-l1',
+    title: 'Saludos, despedidas y cortesía',
+    subtitle: 'Tu primera conversación en inglés con seguridad',
+    minutes: 25,
+    objective: 'Saludar según la hora del día, presentarte con cortesía y despedirte en inglés.',
+    theory: {
+      intro: 'En inglés el saludo cambia según la hora. Estas tres reglas te bastan para empezar.',
+      points: [
+        { title: 'Saludos según la hora', detail: 'Good morning antes del mediodía, Good afternoon de 12:00 a 6:00 p. m. y Good evening al caer la noche.', formula: 'Good morning · Good afternoon · Good evening' },
+        { title: 'Hello y Hi', detail: 'Hello sirve para casi cualquier situación. Hi es más informal, para amigos.', formula: 'Hello! / Hi!' },
+        { title: 'Good night es solo para despedirse', detail: 'Nunca lo uses al llegar. Se dice al despedirte de noche o antes de dormir.', formula: 'Good night = despedida nocturna' }
+      ]
+    },
+    examples: [
+      { en: 'Good morning! How are you today?', es: '¡Buenos días! ¿Cómo estás hoy?', note: 'Saludo educado al iniciar una clase.' },
+      { en: 'Hi, nice to meet you!', es: '¡Hola, mucho gusto!', note: 'Úsalo al conocer a alguien.' },
+      { en: 'Thank you very much. See you tomorrow!', es: 'Muchas gracias. ¡Nos vemos mañana!', note: 'Agradecer y despedirse en una sola frase.' }
+    ],
+    vocabulary: [
+      { word: 'Hello', guide: 'jelóu', es: 'Hola', example: 'Hello, everyone!' },
+      { word: 'Good morning', guide: 'gud mórnin', es: 'Buenos días', example: 'Good morning, teacher.' },
+      { word: 'Please', guide: 'plíis', es: 'Por favor', example: 'Speak slowly, please.' },
+      { word: 'Thank you', guide: 'zank iu', es: 'Gracias', example: 'Thank you for your help.' },
+      { word: 'Goodbye', guide: 'gudbái', es: 'Adiós', example: 'Goodbye, my friend!' }
+    ],
+    pronunciation: {
+      focus: 'La "th" de Thank y la "h" suave de Hello',
+      tip: 'La "h" inicial suena como un soplo suave, nunca muda. Para la "th" de Thank, pon la punta de la lengua entre los dientes y sopla.',
+      phrases: [
+        { text: 'Hello, nice to meet you.', guide: 'jelóu, nais tu míit iu' },
+        { text: 'Thank you, see you later.', guide: 'zank iu, sii iu léiter' }
+      ]
+    },
+    exercises: [
+      { id: 'l1e1', prompt: 'Llegas a clase a las 8:00 p. m. ¿Qué saludo usas?', options: ['Good night', 'Good evening', 'Good morning'], correct: 1, hint: 'Good night solo se usa para despedirse.' },
+      { id: 'l1e2', prompt: 'Completa: "Nice to ___ you!"', options: ['meet', 'morning', 'bye'], correct: 0, hint: 'Significa "conocer".' }
+    ],
+    conversation: {
+      scenario: 'Primer día en la academia TRIVOZ, a las 10:00 a. m.',
+      lines: [
+        { speaker: 'Profesora Sofía', text: 'Good morning! Welcome to TRIVOZ.', es: '¡Buenos días! Bienvenido a TRIVOZ.' },
+        { speaker: 'Profesora Sofía', text: 'How are you today?', es: '¿Cómo estás hoy?' }
+      ],
+      prompt: 'Elige la respuesta más natural:',
+      replies: [
+        { text: 'Good morning! I am great, thank you.', es: '¡Buenos días! Estoy muy bien, gracias.', ok: true, feedback: '¡Muy bien! Saludaste según la hora y respondiste con cortesía.' },
+        { text: 'Good night! Goodbye!', es: '¡Buenas noches! ¡Adiós!', ok: false, feedback: 'Es de mañana y la conversación apenas empieza. Good night no es un saludo de inicio.' }
+      ]
+    },
+    quiz: [
+      { q: '¿Qué frase usas a las 3:00 p. m. al iniciar clase?', options: ['Good afternoon', 'Good night', 'Good morning'], correct: 0, explain: 'De 12:00 a 6:00 p. m. se usa Good afternoon.' },
+      { q: '¿Qué significa "Nice to meet you"?', options: ['Hasta mañana', 'Mucho gusto en conocerte', 'Por favor, repite'], correct: 1, explain: 'Se usa al conocer a alguien por primera vez.' },
+      { q: '¿Cuándo se dice "Good night"?', options: ['Al llegar a cenar', 'Solo al despedirte de noche', 'Al despertar'], correct: 1, explain: 'Good night es una despedida nocturna.' }
+    ],
+    homework: 'Saluda en voz alta 3 veces hoy usando Good morning, Good afternoon o Good evening según la hora real.'
+  },
+  {
+    id: 'en-a1-l2',
+    title: 'Presentarte con el verbo "to be"',
+    subtitle: 'Di tu nombre, tu país y tu ocupación',
+    minutes: 30,
+    objective: 'Presentarte en inglés usando el verbo to be en afirmaciones y negaciones.',
+    theory: {
+      intro: 'El verbo to be significa "ser" o "estar". Es la base para presentarte.',
+      points: [
+        { title: 'Formas básicas', detail: 'Cada pronombre tiene su forma: I va con am; you, we y they con are; he, she e it con is.', formula: 'I am · You are · She is' },
+        { title: 'Contracciones', detail: 'En la conversación se unen: I am = I’m · you are = you’re · she is = she’s.', formula: "I'm · You're · She's" },
+        { title: 'Negación', detail: 'Pon not justo después del verbo to be.', formula: "I am not · She is not (she isn't)" }
+      ]
+    },
+    examples: [
+      { en: "Hi! My name is Angie and I'm from Peru.", es: '¡Hola! Me llamo Angie y soy de Perú.', note: '"From" indica el país de origen.' },
+      { en: 'She is a doctor. She is not a teacher.', es: 'Ella es médica. No es profesora.', note: 'Antes de una profesión en singular usamos "a".' },
+      { en: 'We are students at TRIVOZ.', es: 'Somos estudiantes en TRIVOZ.', note: 'En plural no se usa "a".' }
+    ],
+    vocabulary: [
+      { word: 'Name', guide: 'neim', es: 'Nombre', example: 'My name is Carlos.' },
+      { word: 'From', guide: 'from', es: 'De (origen)', example: 'I am from Mexico.' },
+      { word: 'Student', guide: 'STIU-dent', es: 'Estudiante', example: 'I am a student.' },
+      { word: 'Teacher', guide: 'TII-cher', es: 'Profesor o profesora', example: 'He is my teacher.' }
+    ],
+    pronunciation: {
+      focus: 'La "s" inicial de Student y las contracciones',
+      tip: 'No digas "estudent": empieza directo con la "s". En la contracción I’m el sonido es corto y fuerte: "aim".',
+      phrases: [
+        { text: "I'm a student from Spain.", guide: 'aim a STIU-dent from spéin' },
+        { text: "She's not from Canada.", guide: 'shiis not from KA-na-da' }
+      ]
+    },
+    exercises: [
+      { id: 'l2e1', prompt: 'Completa: "Laura ___ from Argentina."', options: ['am', 'are', 'is'], correct: 2, hint: 'Laura equivale a "she", y she usa is.' },
+      { id: 'l2e2', prompt: 'Elige la forma correcta: "They ___ new students."', options: ['is', 'are', 'am'], correct: 1, hint: 'They siempre usa are.' }
+    ],
+    conversation: {
+      scenario: 'Un compañero se presenta en un grupo internacional.',
+      lines: [
+        { speaker: 'Lucas', text: "Hi! I'm Lucas and I'm from Brazil. What's your name?", es: '¡Hola! Soy Lucas y soy de Brasil. ¿Cómo te llamas?' }
+      ],
+      prompt: 'Responde diciendo tu nombre y tu ocupación:',
+      replies: [
+        { text: "Hi Lucas! My name is Mateo and I'm a student.", es: '¡Hola Lucas! Mi nombre es Mateo y soy estudiante.', ok: true, feedback: '¡Perfecto! Usaste My name is, I’m y el artículo "a".' },
+        { text: 'My name are Mateo and I is student.', es: 'Frase con errores de concordancia.', ok: false, feedback: '"My name" va con is, "I" va con am y falta "a" antes de student.' }
+      ]
+    },
+    quiz: [
+      { q: '¿Cuál oración es correcta?', options: ['I is from Colombia.', 'I am from Colombia.', 'I are from Colombia.'], correct: 1, explain: '"I" siempre usa am.' },
+      { q: '¿Cómo se niega "He is a teacher"?', options: ['He not is a teacher.', 'He is not a teacher.', 'He am not a teacher.'], correct: 1, explain: 'La negación va después de is: "He is not a teacher" (o "He isn’t a teacher").' },
+      { q: '¿Qué palabra indica el país de origen?', options: ['From', 'With', 'At'], correct: 0, explain: '"I am from..." significa "Soy de...".' }
+    ],
+    homework: 'Escribe 3 oraciones sobre ti: tu nombre, tu país y tu ocupación. Usa contracciones como I’m.'
+  }
+];
+
+/* ===== Estado y persistencia ===== */
+let db = loadDb();
+let screen = db.profile ? 'home' : 'welcome';
+let run = null;       // clase en curso (no se guarda hasta aprobarla)
+let flashMsg = null;  // aviso temporal
+let draft = null;     // datos del formulario por si hay un error
+const app = document.getElementById('app');
+
+function emptyProgress() {
+  return { completed: {}, points: 0, badges: [], homeworkDone: [], streak: 0, lastStudy: null };
+}
+
+function loadDb() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const data = JSON.parse(raw);
+      return {
+        profile: data.profile || null,
+        progress: { ...emptyProgress(), ...(data.progress || {}) }
+      };
+    }
+  } catch (err) {
+    // Datos dañados: empezamos de nuevo.
+  }
+  return { profile: null, progress: emptyProgress() };
+}
+
+function saveDb() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  } catch (err) {
+    flashMsg = { type: 'error', text: 'No se pudo guardar tu progreso en este navegador.' };
+  }
+}
+
+/* ===== Utilidades ===== */
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[c]);
+}
+function isoDate(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function todayStr() {
+  return isoDate(new Date());
+}
+function addDays(date, n) {
+  const d = new Date(date);
+  d.setDate(d.getDate() + n);
+  return d;
+}
+function startOfWeek(date) {
+  const d = new Date(date);
+  d.setHours(0, 0, 0, 0);
+  return addDays(d, -((d.getDay() + 6) % 7));
+}
+function fmtDate(d) {
+  return d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+function ageFrom(birthIso) {
+  const b = new Date(birthIso + 'T00:00:00');
+  const now = new Date();
+  let age = now.getFullYear() - b.getFullYear();
+  const beforeBirthday = now.getMonth() < b.getMonth() || (now.getMonth() === b.getMonth() && now.getDate() < b.getDate());
+  if (beforeBirthday) age -= 1;
+  return age;
+}
+function doneCount() {
+  return Object.keys(db.progress.completed).length;
+}
+function percent() {
+  return Math.round((doneCount() / LESSONS.length) * 100);
+}
+function nextLesson() {
+  return LESSONS.find((l) => !db.progress.completed[l.id]) || LESSONS[0];
+}
+function currentLesson() {
+  return LESSONS.find((l) => l.id === run.id);
+}
+function flashHtml() {
+  return flashMsg ? `<div class="flash flash-${flashMsg.type}">${esc(flashMsg.text)}</div>` : '';
+}
+
+/* ===== Componentes visuales ===== */
+function globe(size) {
+  const s = Math.round(size * 0.92);
+  return `
+    <svg class="globe" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="21" fill="#3478F6"/>
+      <path d="M14 15c4-4 10-3 11 1 1 3-3 5-4 8-1 4-5 5-8 1s-1-8 1-10z" fill="#20D6D2"/>
+      <path d="M29 12c5-1 10 3 9 8s-6 5-8 9c-2 3-5 1-5-3 1-5-1-12 4-14z" fill="#20D6D2" opacity=".75"/>
+      <ellipse cx="19" cy="14" rx="7" ry="4" fill="#fff" opacity=".25" transform="rotate(-20 19 14)"/>
+    </svg>`;
+}
+function logo(size) {
+  const big = size === 'lg';
+  const fig = big ? 120 : 62;
+  const word = big ? 56 : 26;
+  return `
+    <div class="logo ${big ? 'col' : 'row'}">
+      <svg width="${fig}" height="${Math.round(fig * 0.52)}" viewBox="0 0 120 62" aria-hidden="true">
+        <circle cx="24" cy="16" r="7" fill="#FF3D9A"/>
+        <path d="M24 24v13M24 27l-11-8M24 27l11-8" stroke="#FF3D9A" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="60" cy="10" r="7.5" fill="#9B5DE5"/>
+        <path d="M60 19v14M60 22l-12-9M60 22l12-9" stroke="#9B5DE5" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="96" cy="16" r="7" fill="#20D6D2"/>
+        <path d="M96 24v13M96 27l-11-8M96 27l11-8" stroke="#20D6D2" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="wordmark" style="font-size:${word}px"><span>TRIV</span>${globe(word)}<span>Z</span></div>
+        ${big ? '<div class="tagline" style="margin-top:6px">Tres voces. Un mundo.</div>' : ''}
+      </div>
+    </div>`;
+}
+function ring(pct) {
+  const r = 40;
+  const c = 2 * Math.PI * r;
+  return `
+    <div class="ring">
+      <svg width="100" height="100" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#9B5DE5"/>
+            <stop offset="100%" stop-color="#20D6D2"/>
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="${r}" stroke="#E9D5FF" stroke-width="10" fill="none"/>
+        <circle cx="50" cy="50" r="${r}" stroke="url(#ringGrad)" stroke-width="10" fill="none"
+          stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}"
+          stroke-dashoffset="${(c * (1 - pct / 100)).toFixed(1)}" transform="rotate(-90 50 50)"/>
+      </svg>
+      <span>${pct}%</span>
+    </div>`;
+}
+
+/* ===== Plan de estudio y progreso ===== */
+function buildPlan() {
+  const { days, time } = db.profile;
+  const plan = [];
+  let cursor = new Date();
+  cursor.setHours(0, 0, 0, 0);
+  LESSONS.forEach((lesson) => {
+    let guard = 0;
+    while (!days.includes(DAY_BY_INDEX[cursor.getDay()]) && guard < 14) {
+      cursor = addDays(cursor, 1);
+      guard += 1;
+    }
+    plan.push({ lesson, date: new Date(cursor), time });
+    cursor = addDays(cursor, 1);
+  });
+  return plan;
+}
+function grantBadge(name) {
+  if (!db.progress.badges.includes(name)) db.progress.badges.push(name);
+}
+function updateStreak() {
+  const pr = db.progress;
+  const today = todayStr();
+  if (pr.lastStudy === today) return;
+  const yesterday = isoDate(addDays(new Date(), -1));
+  pr.streak = pr.lastStudy === yesterday ? pr.streak + 1 : 1;
+  pr.lastStudy = today;
+  if (pr.streak >= 3) grantBadge('Racha de 3 días');
+}
+function recordPass(lesson, score) {
+  const pr = db.progress;
+  const previous = pr.completed[lesson.id];
+  pr.completed[lesson.id] = {
+    score: Math.max(score, previous ? previous.score : 0),
+    date: todayStr()
+  };
+  if (!previous) {
+    pr.points += 50;
+    grantBadge('Primera clase aprobada');
+  }
+  if (doneCount() === LESSONS.length) grantBadge('Plan A1 completo');
+  updateStreak();
+  saveDb();
+}
+function completeHomework(lessonId) {
+  const pr = db.progress;
+  if (pr.homeworkDone.includes(lessonId)) return;
+  pr.homeworkDone.push(lessonId);
+  pr.points += 10;
+  saveDb();
+  flashMsg = { type: 'success', text: '¡Tarea registrada! +10 puntos.' };
+  render();
+}
+
+/* ===== Navegación ===== */
+function go(next) {
+  screen = next;
+  flashMsg = null;
+  if (next !== 'lesson') run = null;
+  window.scrollTo(0, 0);
+  render();
+}
+function startLesson(id) {
+  run = { id, step: 0, exercises: {}, convo: null, quiz: {}, result: null };
+  go('lesson');
+}
+function resetDemo() {
+  if (!confirm('¿Borrar tu perfil y tu progreso de esta demo en este navegador?')) return;
+  db = { profile: null, progress: emptyProgress() };
+  saveDb();
+  run = null;
+  draft = null;
+  go('welcome');
+}
+function speak(text) {
+  if (!('speechSynthesis' in window)) {
+    flashMsg = { type: 'info', text: 'Tu navegador no tiene voz disponible. Usa la guía de pronunciación escrita.' };
+    return render();
+  }
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'en-US';
+  utterance.rate = 0.9;
+  window.speechSynthesis.speak(utterance);
+}
+
+/* ===== Pantallas ===== */
+function shell(content, tab) {
+  const tabs = [
+    ['home', 'Inicio', '🏠'],
+    ['academy', 'Academia', '📚'],
+    ['calendar', 'Calendario', '📅'],
+    ['progress', 'Progreso', '📈'],
+    ['profile', 'Perfil', '👤']
+  ];
+  const initial = esc(db.profile.name.charAt(0).toUpperCase());
+  return `
+    <header class="topbar">
+      ${logo('sm')}
+      <button class="avatar" data-go="profile" aria-label="Ver mi perfil">${initial}</button>
+    </header>
+    <main class="page">
+      ${flashHtml()}
+      ${content}
+    </main>
+    <nav class="bottomnav">
+      ${tabs.map(([id, label, icon]) => `
+        <button class="${tab === id ? 'active' : ''}" data-go="${id}">
+          <span>${icon}</span>${label}
+        </button>`).join('')}
+    </nav>`;
+}
+
+function viewWelcome() {
+  return `
+    <section class="hero">
+      ${logo('lg')}
+      <p class="pill">Aprende • Conversa • Conecta</p>
+      <div class="hero-box">
+        <p><b>Empieza tu aventura de idiomas</b></p>
+        <button class="btn btn-yellow wide" data-go="register">Crear perfil de estudio</button>
+        <p class="note">Versión de demostración: tu perfil y progreso se guardan solo en este navegador. Todavía no es un registro seguro en la nube. TRIVOZ Kids llegará en una etapa posterior.</p>
+      </div>
+      <div class="monuments" aria-hidden="true">🗼 🕰️ 🗽</div>
+    </section>`;
+}
+
+function viewRegister() {
+  const d = draft || { name: '', birth: '', goal: '', time: '19:00', days: ['Lun', 'Mié', 'Vie'] };
+  return `
+    <main class="page narrow">
+      <button class="btn btn-ghost" data-go="welcome">← Volver</button>
+      <h1>Crea tu perfil</h1>
+      <p class="muted">Solo tomará un minuto. Puedes cambiar tu plan después.</p>
+      ${flashHtml()}
+      <form id="registerForm" class="card">
+        <label class="field">
+          <span>Tu nombre</span>
+          <input name="name" maxlength="40" required value="${esc(d.name)}" placeholder="Ej. Angie">
+        </label>
+        <label class="field">
+          <span>Fecha de nacimiento (18 años o más)</span>
+          <input type="date" name="birth" required max="${todayStr()}" value="${esc(d.birth)}">
+        </label>
+        <div class="field">
+          <span>Idioma y nivel</span>
+          <p class="muted small">Inglés · A1 Principiante. Otros idiomas y niveles llegarán con su contenido.</p>
+        </div>
+        <label class="field">
+          <span>Objetivo (opcional)</span>
+          <input name="goal" maxlength="80" value="${esc(d.goal)}" placeholder="Ej. Viajar y hablar con amigos">
+        </label>
+        <div class="field">
+          <span>Días de estudio</span>
+          <div class="chips">
+            ${WEEK.map((day) => `
+              <label class="chip">
+                <input type="checkbox" name="days" value="${day}" ${d.days.includes(day) ? 'checked' : ''}>${day}
+              </label>`).join('')}
+          </div>
+        </div>
+        <label class="field">
+          <span>Hora de estudio</span>
+          <input type="time" name="time" required value="${esc(d.time)}">
+        </label>
+        <button type="submit" class="btn btn-primary wide">Crear perfil y empezar</button>
+      </form>
+    </main>`;
+}
+
+function viewHome() {
+  const p = db.profile;
+  const pr = db.progress;
+  const pct = percent();
+  const next = nextLesson();
+  const allDone = doneCount() === LESSONS.length;
+  return `
+    <h1>¡Hola, ${esc(p.name)}! 👋</h1>
+    <p class="muted">Tu próximo idioma te espera</p>
+    <section class="card progress-card">
+      ${ring(pct)}
+      <div class="grow">
+        <div class="muted small">Idioma y nivel</div>
+        <div><b>Inglés · A1 Principiante</b></div>
+        <div class="muted small" style="margin:6px 0">${pr.streak} día(s) de racha · ${pr.points} puntos</div>
+        <button class="btn btn-primary" data-open="${next.id}">${allDone ? 'Repasar el plan' : 'Continuar: ' + esc(next.title)} ▶</button>
+      </div>
+    </section>
+    <h2>Explora</h2>
+    <div class="tiles">
+      <button class="tile t-purple" data-go="academy">
+        <span class="ico">📚</span>
+        <span class="tile-text"><b>Mi academia</b><small>Inglés A1 · 9 pasos</small></span>
+      </button>
+      <button class="tile t-yellow" data-go="calendar">
+        <span class="ico">📅</span>
+        <span class="tile-text"><b>Mi plan de estudio</b><small>${esc(p.days.join(', '))}</small></span>
+      </button>
+      <button class="tile t-turq" data-go="progress">
+        <span class="ico">📈</span>
+        <span class="tile-text"><b>Mi progreso</b><small>${pr.points} puntos</small></span>
+      </button>
+      <button class="tile t-pink" data-go="profile">
+        <span class="ico">👤</span>
+        <span class="tile-text"><b>Mi perfil</b><small>Datos de la demo</small></span>
+      </button>
+    </div>
+    <div class="card soft small" style="margin-top:14px">
+      <b>Próximamente:</b> comunidad, videollamadas, TRIVOZ Kids y más idiomas. Todavía no están conectados.
+    </div>`;
+}
+
+function viewAcademy() {
+  return `
+    <h1>Academia · Inglés A1</h1>
+    <p class="muted">Cada clase tiene 9 pasos: primero aprendes y practicas, y al final te evalúas.</p>
+    ${LESSONS.map((l, i) => {
+      const done = db.progress.completed[l.id];
+      return `
+        <article class="card lesson-item">
+          <div class="num">${i + 1}</div>
+          <div class="grow">
+            <b>${esc(l.title)}</b>
+            <span class="muted-block">${esc(l.subtitle)} · ${l.minutes} min</span>
+          </div>
+          ${done ? `<span class="badge-ok">✓ ${done.score}%</span>` : ''}
+          <button class="btn btn-primary btn-small" data-open="${l.id}">${done ? 'Repasar' : 'Iniciar'}</button>
+        </article>`;
+    }).join('')}
+    <p class="muted small">Más unidades, niveles (A2 a C2) y otros idiomas se añadirán con su contenido completo.</p>`;
+}
+
+function viewLesson() {
+  const lesson = currentLesson();
+  const s = run.step;
+  const resultReady = Boolean(run.result);
+  return `
+    <button class="btn btn-ghost" data-go="academy">← Volver a la academia</button>
+    <h1>${esc(lesson.title)}</h1>
+    <p class="muted">${esc(lesson.subtitle)}</p>
+    <nav class="steps">
+      ${STEPS.map((name, i) => {
+        const locked = i === 8 && !resultReady;
+        return `<button class="step ${i === s ? 'on' : ''}" data-step="${i}" ${locked ? 'disabled' : ''}>${i + 1}. ${name}</button>`;
+      }).join('')}
+    </nav>
+    <section class="card">${stepContent(lesson, s)}</section>
+    ${s < 7 ? `
+      <div class="lesson-controls">
+        <button class="btn btn-ghost" data-prev ${s === 0 ? 'disabled' : ''}>← Anterior</button>
+        <button class="btn btn-primary" data-next>Siguiente →</button>
+      </div>` : `
+      <div class="lesson-controls">
+        <button class="btn btn-ghost" data-prev>← Anterior</button>
+      </div>`}`;
+}
+
+function stepContent(lesson, s) {
+  if (s === 0) return `
+    <span class="tag">1 · Objetivo educativo</span>
+    <h2>¿Qué lograrás en esta clase?</h2>
+    <p class="objective">${esc(lesson.objective)}</p>
+    <p class="muted small">Duración estimada: ${lesson.minutes} minutos. Primero aprendes y practicas; al final te evaluamos.</p>`;
+
+  if (s === 1) return `
+    <span class="tag">2 · Explicación</span>
+    <p>${esc(lesson.theory.intro)}</p>
+    ${lesson.theory.points.map((p) => `
+      <div class="rule">
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.detail)}</p>
+        <code>${esc(p.formula)}</code>
+      </div>`).join('')}`;
+
+  if (s === 2) return `
+    <span class="tag">3 · Ejemplos</span>
+    ${lesson.examples.map((ex) => `
+      <div class="example">
+        <div>
+          <b>${esc(ex.en)}</b>
+          <div class="es">${esc(ex.es)}</div>
+          <small class="muted">${esc(ex.note)}</small>
+        </div>
+        <button class="btn btn-blue btn-small" data-speak="${esc(ex.en)}">🔊 Escuchar</button>
+      </div>`).join('')}`;
+
+  if (s === 3) return `
+    <span class="tag">4 · Vocabulario</span>
+    <div class="vocab-grid">
+      ${lesson.vocabulary.map((v) => `
+        <div class="vocab">
+          <div class="vw">${esc(v.word)}</div>
+          <div class="guide">${esc(v.guide)}</div>
+          <div><b>${esc(v.es)}</b></div>
+          <small class="muted">Ej: ${esc(v.example)}</small>
+          <div style="margin-top:8px">
+            <button class="btn btn-small btn-primary" data-speak="${esc(v.word)}">🔊 Escuchar</button>
+          </div>
+        </div>`).join('')}
+    </div>`;
+
+  if (s === 4) return `
+    <span class="tag">5 · Pronunciación</span>
+    <div class="dark-box"><b>Foco:</b> ${esc(lesson.pronunciation.focus)}<p>${esc(lesson.pronunciation.tip)}</p></div>
+    ${lesson.pronunciation.phrases.map((ph) => `
+      <div class="example">
+        <div>
+          <b>${esc(ph.text)}</b>
+          <div class="guide">Guía: ${esc(ph.guide)}</div>
+        </div>
+        <button class="btn btn-blue btn-small" data-speak="${esc(ph.text)}">🔊 Escuchar</button>
+      </div>`).join('')}
+    <p class="muted small">Repite en voz alta, despacio. La evaluación automática de tu voz llegará con la etapa de inteligencia artificial.</p>`;
+
+  if (s === 5) return exercisesHtml(lesson);
+  if (s === 6) return conversationHtml(lesson);
+  if (s === 7) return quizHtml(lesson);
+  return run.result ? resultHtml(lesson) : quizHtml(lesson);
+}
+
+function exercisesHtml(lesson) {
+  return `
+    <span class="tag">6 · Ejercicios interactivos</span>
+    ${lesson.exercises.map((ex, i) => {
+      const sel = run.exercises[ex.id];
+      const answered = sel !== undefined;
+      return `
+        <div class="exercise">
+          <b>${i + 1}. ${esc(ex.prompt)}</b>
+          <div class="options">
+            ${ex.options.map((opt, j) => {
+              let cls = '';
+              if (answered && j === ex.correct) cls = 'ok';
+              else if (answered && j === sel) cls = 'bad';
+              return `<button class="opt ${cls}" data-ex="${ex.id}" data-idx="${j}">${esc(opt)}</button>`;
+            }).join('')}
+          </div>
+          ${answered ? `<p class="${sel === ex.correct ? 'okText' : 'badText'}">${sel === ex.correct ? '¡Correcto!' : 'Pista: ' + esc(ex.hint)}</p>` : ''}
+        </div>`;
+    }).join('')}`;
+}
+
+function conversationHtml(lesson) {
+  const c = lesson.conversation;
+  return `
+    <span class="tag">7 · Conversación práctica</span>
+    <div class="scenario">${esc(c.scenario)}</div>
+    ${c.lines.map((l) => `
+      <div class="bubble">
+        <b>${esc(l.speaker)}</b>
+        <div>${esc(l.text)}</div>
+        <small class="muted">${esc(l.es)}</small>
+        <div style="margin-top:6px">
+          <button class="btn btn-small btn-blue" data-speak="${esc(l.text)}">🔊 Escuchar</button>
+        </div>
+      </div>`).join('')}
+    <p><b>${esc(c.prompt)}</b></p>
+    ${c.replies.map((r, i) => {
+      const picked = run.convo === i;
+      const cls = picked ? (r.ok ? 'ok' : 'bad') : '';
+      return `
+        <button class="reply ${cls}" data-reply="${i}">
+          <b>${esc(r.text)}</b>
+          <small>${esc(r.es)}</small>
+          ${picked ? `<em>${esc(r.feedback)}</em>` : ''}
+        </button>`;
+    }).join('')}`;
+}
+
+function quizHtml(lesson) {
+  const total = lesson.quiz.length;
+  const answered = Object.keys(run.quiz).length;
+  return `
+    <span class="tag tag-yellow">8 · Evaluación · necesitas 70% para aprobar</span>
+    ${lesson.quiz.map((q, i) => `
+      <div class="exercise">
+        <b>${i + 1}. ${esc(q.q)}</b>
+        <div class="options">
+          ${q.options.map((opt, j) => `
+            <button class="opt ${run.quiz[i] === j ? 'picked' : ''}" data-quiz="${i}" data-idx="${j}">${esc(opt)}</button>`).join('')}
+        </div>
+      </div>`).join('')}
+    <button class="btn btn-primary wide" data-submit ${answered < total ? 'disabled' : ''}>
+      Enviar evaluación (${answered}/${total} respondidas)
+    </button>`;
+}
+
+function resultHtml(lesson) {
+  const r = run.result;
+  const pass = r.score >= 70;
+  const hwDone = db.progress.homeworkDone.includes(lesson.id);
+  return `
+    <span class="tag tag-blue">9 · Retroalimentación</span>
+    <div class="score ${pass ? 'pass' : 'fail'}">
+      <div class="pct">${r.score}%</div>
+      <div>${pass ? '¡Clase aprobada! Ganaste 50 puntos la primera vez.' : 'Aún no llegas al 70%. Repasa las explicaciones y vuelve a intentarlo.'}</div>
+    </div>
+    ${lesson.quiz.map((q, i) => {
+      const chosen = run.quiz[i];
+      const ok = chosen === q.correct;
+      return `
+        <div class="fb ${ok ? 'ok' : 'bad'}">
+          <b>${esc(q.q)}</b>
+          <div>Tu respuesta: ${esc(q.options[chosen] ?? '—')} ${ok ? '✓' : `✗ · Correcta: ${esc(q.options[q.correct])}`}</div>
+          <small class="muted">${esc(q.explain)}</small>
+        </div>`;
+    }).join('')}
+    <div class="homework">
+      <b>Tarea:</b> ${esc(lesson.homework)}
+      <div style="margin-top:10px">
+        ${!pass ? '' : hwDone
+          ? '<span class="okText">✓ Tarea registrada</span>'
+          : `<button class="btn btn-small btn-primary" data-homework="${lesson.id}">Marcar como hecha (+10 puntos)</button>`}
+      </div>
+    </div>
+    <div class="row" style="margin-top:14px">
+      ${pass ? '' : '<button class="btn btn-primary" data-retry>Reintentar evaluación</button>'}
+      <button class="btn btn-ghost" data-go="academy">Volver a la academia</button>
+    </div>`;
+}
+
+function weekStrip(plan) {
+  const start = startOfWeek(new Date());
+  const today = todayStr();
+  return `
+    <div class="week">
+      ${Array.from({ length: 7 }, (_, i) => {
+        const d = addDays(start, i);
+        const iso = isoDate(d);
+        const session = plan.find((x) => isoDate(x.date) === iso);
+        const done = session && db.progress.completed[session.lesson.id];
+        return `
+          <div class="day ${iso === today ? 'today' : ''}">
+            <small>${WEEK[i]}</small>
+            <b>${d.getDate()}</b>
+            ${session ? `<span class="dot ${done ? 'done' : ''}"></span>` : ''}
+          </div>`;
+      }).join('')}
+    </div>`;
+}
+
+function pendingTasksHtml() {
+  const pr = db.progress;
+  const pending = LESSONS.filter((l) => pr.completed[l.id] && !pr.homeworkDone.includes(l.id));
+  if (pending.length === 0) return '';
+  return `
+    <h2>Tareas pendientes</h2>
+    ${pending.map((l) => `
+      <article class="card cal-item">
+        <div class="grow">
+          <b>${esc(l.title)}</b>
+          <span class="muted-block">${esc(l.homework)}</span>
+        </div>
+        <button class="btn btn-primary btn-small" data-homework="${l.id}">Hecha (+10)</button>
+      </article>`).join('')}`;
+}
+
+function viewCalendar() {
+  const p = db.profile;
+  const plan = buildPlan();
+  const today = todayStr();
+  const pending = plan.find((x) => !db.progress.completed[x.lesson.id]);
+  return `
+    <h1>Mi calendario</h1>
+    <p class="muted">Plan generado según tus días: <b>${esc(p.days.join(', '))}</b> a las <b>${esc(p.time)}</b>.</p>
+    ${weekStrip(plan)}
+    <div class="card soft">
+      ${pending
+        ? `<b>Próxima clase:</b> ${esc(fmtDate(pending.date))} · ${esc(pending.time)} — ${esc(pending.lesson.title)}`
+        : '<b>¡Completaste el plan disponible!</b> Pronto llegarán más clases.'}
+    </div>
+    <h2>Clases programadas</h2>
+    ${plan.map((x) => {
+      const done = db.progress.completed[x.lesson.id];
+      const isToday = isoDate(x.date) === today;
+      return `
+        <article class="card cal-item ${isToday ? 'today' : ''}">
+          <div class="date">
+            <b>${x.date.getDate()}</b>
+            <small>${x.date.toLocaleDateString('es-ES', { month: 'short' })}</small>
+          </div>
+          <div class="grow">
+            <b>${esc(x.lesson.title)}</b>
+            <span class="muted-block">${esc(fmtDate(x.date))} · ${esc(x.time)}${isToday ? ' · HOY' : ''}</span>
+          </div>
+          ${done
+            ? '<span class="badge-ok">Completada</span>'
+            : `<button class="btn btn-primary btn-small" data-open="${x.lesson.id}">Abrir</button>`}
+        </article>`;
+    }).join('')}
+    ${pendingTasksHtml()}`;
+}
+
+function viewProgress() {
+  const pr = db.progress;
+  return `
+    <h1>Mi progreso</h1>
+    <div class="stats">
+      <div class="stat"><small>Puntos</small><b>${pr.points}</b></div>
+      <div class="stat"><small>Clases aprobadas</small><b>${doneCount()}/${LESSONS.length}</b></div>
+      <div class="stat"><small>Racha</small><b>${pr.streak} día(s)</b></div>
+      <div class="stat"><small>Tareas hechas</small><b>${pr.homeworkDone.length}</b></div>
+    </div>
+    <h2>Calificaciones por clase</h2>
+    <div class="card">
+      ${LESSONS.map((l) => {
+        const r = pr.completed[l.id];
+        const score = r ? r.score : 0;
+        return `
+          <div class="bar-row">
+            <span>${esc(l.title)}</span>
+            <div class="bar"><i style="width:${score}%"></i></div>
+            <b>${r ? score + '%' : '—'}</b>
+          </div>`;
+      }).join('')}
+    </div>
+    <h2>Insignias</h2>
+    ${pr.badges.length
+      ? pr.badges.map((b) => `<span class="badge">🏅 ${esc(b)}</span>`).join('')
+      : '<p class="muted">Aprueba tu primera clase (70% o más) para ganar tu primera insignia.</p>'}`;
+}
+
+function viewProfile() {
+  const p = db.profile;
+  return `
+    <h1>Mi perfil</h1>
+    <div class="card profile">
+      <div class="avatar big">${esc(p.name.charAt(0).toUpperCase())}</div>
+      <div>
+        <h2 style="margin:0">${esc(p.name)}</h2>
+        <span class="muted-block">Adulto · edad declarada de 18+ (sin verificación oficial en la demo)</span>
+      </div>
+    </div>
+    <div class="card">
+      <p><b>Idioma:</b> Inglés · nivel A1</p>
+      <p><b>Objetivo:</b> ${esc(p.goal)}</p>
+      <p><b>Plan:</b> ${esc(p.days.join(', '))} a las ${esc(p.time)}</p>
+      <p class="muted small"><b>Dónde se guarda:</b> solo en este navegador. Si borras los datos del navegador, se pierden.</p>
+    </div>
+    <button class="btn btn-danger wide" data-reset>Borrar mi perfil y empezar de nuevo</button>`;
+}
+
+function render() {
+  if (!db.profile && screen !== 'welcome' && screen !== 'register') screen = 'welcome';
+  if (screen === 'lesson' && !run) screen = 'academy';
+  const views = {
+    welcome: () => viewWelcome(),
+    register: () => viewRegister(),
+    home: () => shell(viewHome(), 'home'),
+    academy: () => shell(viewAcademy(), 'academy'),
+    lesson: () => shell(viewLesson(), 'academy'),
+    calendar: () => shell(viewCalendar(), 'calendar'),
+    progress: () => shell(viewProgress(), 'progress'),
+    profile: () => shell(viewProfile(), 'profile')
+  };
+  app.innerHTML = (views[screen] || views.welcome)();
+}
+
+/* ===== Acciones ===== */
+function handleRegister(form) {
+  const fd = new FormData(form);
+  const name = String(fd.get('name') || '').trim();
+  const birth = String(fd.get('birth') || '');
+  const goal = String(fd.get('goal') || '').trim();
+  const time = String(fd.get('time') || '');
+  const days = fd.getAll('days').map(String);
+  draft = { name, birth, goal, time, days };
+
+  const fail = (text) => {
+    flashMsg = { type: 'error', text };
+    render();
+  };
+  if (name.length < 2) return fail('Escribe tu nombre (mínimo 2 letras).');
+  if (!birth) return fail('Indica tu fecha de nacimiento.');
+  if (!(ageFrom(birth) >= 18)) {
+    return fail('TRIVOZ Adultos es para mayores de 18 años. Las cuentas para niños llegarán en una etapa posterior.');
+  }
+  if (days.length === 0) return fail('Elige al menos un día de estudio.');
+  if (!time) return fail('Elige una hora de estudio.');
+
+  db.profile = {
+    name,
+    birth,
+    goal: goal || 'Aprender inglés desde cero',
+    lang: 'en',
+    level: 'A1',
+    days,
+    time,
+    createdAt: new Date().toISOString()
+  };
+  draft = null;
+  saveDb();
+  screen = 'home';
+  flashMsg = { type: 'success', text: `¡Qué bien que estés aquí, ${name}! Tu plan de inglés A1 está listo.` };
+  render();
+}
+
+function submitQuiz() {
+  const lesson = currentLesson();
+  const total = lesson.quiz.length;
+  const correct = lesson.quiz.filter((q, i) => run.quiz[i] === q.correct).length;
+  const score = Math.round((correct / total) * 100);
+  run.result = { score, correct, total };
+  if (score >= 70) recordPass(lesson, score);
+  run.step = 8;
+  render();
+}
+
+/* ===== Eventos (delegación) ===== */
+app.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn || btn.disabled) return;
+  flashMsg = null;
+  const d = btn.dataset;
+
+  if (d.go !== undefined) return go(d.go);
+  if (d.open !== undefined) return startLesson(d.open);
+  if (d.step !== undefined) { run.step = Number(d.step); return render(); }
+  if (d.prev !== undefined) { run.step = Math.max(0, run.step - 1); return render(); }
+  if (d.next !== undefined) { run.step = Math.min(7, run.step + 1); return render(); }
+  if (d.speak !== undefined) return speak(d.speak);
+  if (d.ex !== undefined) { run.exercises[d.ex] = Number(d.idx); return render(); }
+  if (d.reply !== undefined) { run.convo = Number(d.reply); return render(); }
+  if (d.quiz !== undefined) { run.quiz[d.quiz] = Number(d.idx); return render(); }
+  if (d.submit !== undefined) return submitQuiz();
+  if (d.retry !== undefined) { run.quiz = {}; run.result = null; run.step = 7; return render(); }
+  if (d.homework !== undefined) return completeHomework(d.homework);
+  if (d.reset !== undefined) return resetDemo();
+});
+
+app.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (e.target.id === 'registerForm') handleRegister(e.target);
+});
+
+/* ===== Inicio ===== */
+render();
+</script>
+</body>
+</html>
