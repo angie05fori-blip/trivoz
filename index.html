@@ -1,1065 +1,453 @@
-<!doctype html>
+Aquí está el código correcto completo con **TRIVOZ Kids**. Cópialo todo desde `<` hasta `</html>`:
+
+---
+
+```html
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TRIVOZ · Demo</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRIVOZ · Tres voces. Un mundo.</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--purple:#6C20D8;--dark:#24075C;--violet:#9B5DE5;--pink:#FF3D9A;--turq:#20D6D2;--blue:#3478F6;--yellow:#FFD447;--lav:#F3E8FF;--ink:#25213A;--muted:#6b6480;--line:#EDE3FB}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--lav);color:var(--ink);min-height:100vh}
-button,input,select{font:inherit}
-h1{font-size:1.6rem;color:var(--dark);margin:.4rem 0}
-h2{font-size:1.2rem;color:var(--dark);margin:1.2rem 0 .6rem}
-h3{margin:.2rem 0 .4rem;color:var(--dark)}
-p{line-height:1.5;margin:.4rem 0}
-.muted{color:var(--muted)}
-.small{font-size:.85rem}
-.muted-block{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
-
-/* Logotipo */
-.logo{display:flex;align-items:center;gap:8px}
-.logo.col{flex-direction:column;text-align:center;gap:4px}
-.wordmark{display:flex;align-items:center;font-weight:900;letter-spacing:-.02em;line-height:1;color:var(--dark)}
-.wordmark .globe{margin:0 .04em;flex-shrink:0}
-.tagline{color:var(--turq);font-weight:800}
-
-/* Bienvenida */
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;background:linear-gradient(160deg,#24075C 0%,#6C20D8 50%,#3478F6 100%)}
-.hero .wordmark{color:#fff}
-.pill{background:rgba(255,255,255,.2);border-radius:999px;padding:6px 16px;font-weight:800;margin:16px 0 20px}
-.hero-box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:24px;padding:20px;width:100%;max-width:360px}
-.note{font-size:.8rem;opacity:.9;margin-top:14px}
-.monuments{font-size:1.6rem;letter-spacing:.4em;margin-top:18px}
-
-/* Botones */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:16px;padding:12px 18px;font-weight:800;cursor:pointer;transition:filter .15s}
-.btn:hover{filter:brightness(1.07)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn-primary{background:var(--purple);color:#fff;box-shadow:0 8px 20px -10px rgba(108,32,216,.7)}
-.btn-yellow{background:var(--yellow);color:var(--dark)}
-.btn-blue{background:var(--blue);color:#fff}
-.btn-ghost{background:transparent;color:var(--purple);padding-left:6px;padding-right:6px}
-.btn-danger{background:#fff;color:#b91c1c;border:2px solid #fecaca}
-.btn-small{padding:8px 12px;font-size:.85rem;border-radius:12px}
-.wide{width:100%}
-
-/* Estructura */
-.page{max-width:960px;margin:0 auto;padding:16px 16px 120px}
-.narrow{max-width:520px}
-.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px -14px rgba(36,7,92,.25)}
-.soft{background:#faf5ff}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.grow{flex:1;min-width:0}
-.profile{display:flex;align-items:center;gap:16px}
-.topbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
-.avatar{width:38px;height:38px;border-radius:50%;background:var(--purple);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1rem}
-.avatar.big{width:64px;height:64px;border-radius:20px;font-size:1.6rem;cursor:default}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr)}
-.bottomnav button{background:none;border:none;padding:10px 2px;color:var(--muted);font-size:.72rem;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-.bottomnav button span{font-size:1.25rem}
-.bottomnav button.active{color:var(--purple)}
-.flash{padding:12px 14px;border-radius:16px;margin-bottom:12px;font-weight:700}
-.flash-error{background:#fee2e2;color:#991b1b}
-.flash-success{background:#dcfce7;color:#166534}
-.flash-info{background:var(--lav);color:var(--dark)}
-
-/* Inicio */
-.progress-card{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
-.ring{position:relative;width:100px;height:100px;flex-shrink:0}
-.ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--dark);font-size:1.1rem}
-.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media(min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}
-.tile{border:none;border-radius:24px;padding:16px;min-height:130px;text-align:left;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:10px;box-shadow:0 12px 24px -14px rgba(36,7,92,.5)}
-.tile-text{display:block}
-.tile b{display:block;font-size:1rem}
-.tile small{display:block;opacity:.9}
-.ico{font-size:1.8rem}
-.t-purple{background:linear-gradient(135deg,#6C20D8,#9B5DE5)}
-.t-pink{background:linear-gradient(135deg,#FF3D9A,#ff7ab8)}
-.t-turq{background:var(--turq);color:var(--dark)}
-.t-yellow{background:var(--yellow);color:var(--dark)}
-
-/* Academia */
-.lesson-item{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.num{width:42px;height:42px;border-radius:14px;background:var(--purple);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
-.badge-ok{background:#dcfce7;color:#166534;border-radius:999px;padding:4px 10px;font-weight:800;font-size:.8rem;white-space:nowrap}
-.badge{display:inline-block;background:var(--yellow);color:var(--dark);border-radius:999px;padding:6px 12px;font-weight:800;margin:4px 6px 4px 0}
-
-/* Formularios */
-.field{display:block;margin-bottom:14px}
-.field>span{display:block;font-weight:800;font-size:.9rem;margin-bottom:6px;color:var(--dark)}
-.field input:not([type=checkbox]),.field select{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #d8c4f5;background:#fff;font-size:1rem}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid #d8c4f5;cursor:pointer;font-weight:700;user-select:none}
-.chip input{margin:0}
-.chip:has(input:checked){background:var(--purple);color:#fff;border-color:var(--purple)}
-
-/* Clase */
-.steps{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;margin:10px 0}
-.step{white-space:nowrap;border:none;border-radius:12px;padding:8px 10px;background:var(--lav);color:var(--dark);font-weight:800;font-size:.8rem;cursor:pointer}
-.step.on{background:var(--yellow)}
-.step:disabled{opacity:.4;cursor:not-allowed}
-.tag{display:inline-block;background:var(--lav);color:var(--purple);font-weight:800;font-size:.75rem;padding:4px 10px;border-radius:999px;margin-bottom:10px}
-.tag-yellow{background:var(--yellow);color:var(--dark)}
-.tag-blue{background:#dbeafe;color:#1e40af}
-.lesson-controls{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
-.objective{font-size:1.05rem;background:var(--lav);border-radius:18px;padding:16px}
-.es{color:var(--purple);font-weight:700}
-.guide{color:var(--violet);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
-.example{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px;flex-wrap:wrap}
-.rule{background:#faf5ff;border-radius:18px;padding:14px;margin-bottom:10px}
-.rule code{display:inline-block;background:var(--dark);color:var(--turq);padding:4px 10px;border-radius:10px;font-weight:700;font-size:.85rem}
-.dark-box{background:var(--dark);color:#fff;border-radius:18px;padding:14px;margin-bottom:12px}
-.dark-box b{color:var(--turq)}
-.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.vocab{border:1px solid var(--line);border-radius:18px;padding:12px}
-.vw{font-weight:900;font-size:1.1rem;color:var(--dark)}
-.exercise{border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
-.options{display:grid;gap:8px;margin-top:8px}
-.opt{text-align:left;background:#fff;border:2px solid #d8c4f5;border-radius:14px;padding:10px 12px;cursor:pointer;font-weight:700;color:var(--dark)}
-.opt.picked{background:var(--purple);border-color:var(--purple);color:#fff}
-.opt.ok{background:#dcfce7;border-color:#22c55e}
-.opt.bad{background:#fee2e2;border-color:#ef4444}
-.okText{color:#166534;font-weight:800}
-.badText{color:#b91c1c;font-weight:800}
-.scenario{background:var(--lav);color:var(--purple);font-weight:800;border-radius:14px;padding:10px 12px;margin-bottom:10px}
-.bubble{background:var(--lav);border-radius:18px;padding:12px;margin-bottom:8px}
-.reply{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d8c4f5;border-radius:18px;padding:12px;margin-bottom:8px;cursor:pointer;color:var(--ink)}
-.reply small{display:block;color:var(--muted)}
-.reply.ok{border-color:#22c55e;background:#f0fdf4}
-.reply.bad{border-color:#ef4444;background:#fef2f2}
-.reply em{display:block;margin-top:6px;font-style:normal;color:var(--purple);font-weight:700}
-.score{border-radius:22px;padding:18px;color:#fff;text-align:center;margin-bottom:14px}
-.score.pass{background:linear-gradient(135deg,var(--purple),var(--violet))}
-.score.fail{background:#d97706}
-.score .pct{font-size:2.4rem;font-weight:900}
-.fb{border-radius:16px;padding:12px;margin-bottom:10px;border:1px solid}
-.fb.ok{background:#f0fdf4;border-color:#bbf7d0}
-.fb.bad{background:#fef2f2;border-color:#fecaca}
-.homework{background:#fff8d6;border-radius:18px;padding:14px;margin-top:12px}
-
-/* Calendario y progreso */
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px}
-.day{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 2px;text-align:center}
-.day.today{border:2px solid var(--purple)}
-.day small{display:block;color:var(--purple);font-weight:800;font-size:.75rem}
-.day b{display:block;color:var(--dark)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--purple);margin-top:4px}
-.dot.done{background:#22c55e}
-.cal-item{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.cal-item.today{border:2px solid var(--purple)}
-.date{width:56px;height:56px;border-radius:16px;background:var(--lav);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--dark);flex-shrink:0}
-.date b{font-size:1.2rem}
-.date small{font-size:.7rem;text-transform:uppercase}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px}
-.stat small{color:var(--muted);font-weight:700}
-.stat b{display:block;font-size:1.5rem;color:var(--dark)}
-.bar-row{display:grid;grid-template-columns:1.2fr 2fr 48px;gap:10px;align-items:center;margin-bottom:12px;font-size:.9rem}
-.bar{height:12px;background:var(--lav);border-radius:999px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--turq));border-radius:999px}
+:root{--d:#24075C;--m:#6C20D8;--v:#9B5DE5;--r:#FF3D9A;--t:#20D6D2;--b:#3478F6;--y:#FFD447;--l:#F3E8FF;--ink:#25213A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--l);color:var(--ink);line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select{font:inherit;width:100%;padding:12px 14px;border-radius:14px;border:2px solid #E3D2FA;font-weight:700;color:var(--d)}
+input:focus{outline:3px solid #C9B2F2}
+a{color:var(--m);font-weight:700}
+.btn{background:linear-gradient(90deg,var(--m),var(--v));color:#fff;border-radius:16px;padding:13px 22px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:#fff;color:var(--m);box-shadow:inset 0 0 0 2px #E3D2FA}
+.btn.ghost:hover{background:var(--l)}
+.btn.y{background:var(--y);color:var(--d)}
+.btn.r{background:var(--r);color:#fff}
+.btn.b{background:var(--b);color:#fff}
+.btn.t{background:var(--t);color:var(--d)}
+.btn.w{background:var(--d);color:#fff}
+.btn.full{width:100%}
+.btn:disabled{opacity:.4;cursor:default}
+.card{background:#fff;border-radius:22px;padding:18px;margin:10px 0;box-shadow:0 6px 20px rgba(108,32,216,.08)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sp{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px 90px}
+.bar{height:12px;border-radius:8px;background:#E9D8FC;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--t),var(--y));border-radius:8px;transition:width .5s}
+.pill{display:inline-flex;align-items:center;gap:5px;background:#fff;border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px;color:var(--d);box-shadow:0 3px 10px rgba(36,7,92,.08)}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800}
+.badge.g{background:#C9F7E3;color:#0b8a55}
+.badge.p{background:#E9D8FC;color:var(--m)}
+.badge.y{background:#FFF3C4;color:#92700a}
+.tag{font-size:11px;font-weight:700;color:#6b6390}
+.opt{display:block;width:100%;text-align:left;background:var(--l);border-radius:14px;padding:12px 14px;margin:7px 0;font-weight:700;color:var(--d);transition:.15s}
+.opt:hover{background:#E3D2FA}
+.opt.ok{background:#C9F7E3}
+.opt.bad{background:#FFD3E4}
+.opt:disabled{cursor:default}
+.tile{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--l);border-radius:16px;padding:14px 8px;font-weight:800;color:var(--d);transition:.15s}
+.tile:hover{background:#E3D2FA}
+.tile small{font-weight:600;color:#6b6390;font-size:11px}
+.dots{display:flex;gap:4px;margin:8px 0}
+.dots i{flex:1;height:5px;border-radius:3px;background:#E3D2FA}
+.dots i.on{background:var(--m)}
+.emoji{font-size:52px;text-align:center;margin:6px 0}
+.note{background:#FFF7DC;border-left:5px solid var(--y);padding:12px 14px;border-radius:12px;margin:10px 0;font-weight:700;color:var(--d);font-size:14px}
+.say{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;background:var(--l);font-size:16px;flex-shrink:0}
+.say:hover{background:var(--m);color:#fff}
+.big{font-size:52px;font-weight:900;color:var(--m);text-align:center}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #E9D8FC;z-index:50}
+.nav-in{max-width:720px;display:flex;margin:0 auto}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 12px;font-size:10px;font-weight:800;color:#9a91b8;transition:.15s}
+.nav button .ic{font-size:20px}
+.nav button.act{color:var(--m)}
+.nav button.act .ic{transform:scale(1.15)}
+.nav.k button.act{color:var(--r)}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:linear-gradient(170deg,#F3E8FF,#D9C2FF 20%,#B083F0 42%,#9B5DE5 58%,#6C20D8 80%,#24075C);color:#fff}
+.hero h1{color:#fff;font-size:42px;letter-spacing:3px;margin:4px 0}
+.hero .tagline{font-size:16px;opacity:.95}
+.hero .pill-cta{background:rgba(255,255,255,.85);color:var(--m);border-radius:999px;padding:8px 22px;font-weight:900;font-size:14px;margin:14px 0}
+.hero .btn-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.hero small{opacity:.8;margin-top:18px;font-size:11px}
+.hero .exp-row{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap;justify-content:center}
+.hero .exp{border-radius:20px;padding:18px 24px;font-weight:900;cursor:pointer;min-width:130px;transition:.2s}
+.hero .exp:hover{transform:scale(1.04)}
+.hero .exp.adult{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.35);color:#fff}
+.hero .exp.kids{background:linear-gradient(135deg,var(--r),var(--y));color:#fff}
+.hero .exp small{display:block;opacity:.85;font-size:11px;margin-top:2px}
+.kidsbg{background:linear-gradient(180deg,#F3E8FF,#FFF 45%,#D9F7F6);min-height:100vh}
+.topbar{background:#fff;border-bottom:1px solid #E9D8FC;padding:12px 16px;position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between}
+.stars{background:var(--y);color:var(--d);border-radius:999px;padding:5px 14px;font-weight:900;font-size:14px}
+#toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:var(--d);color:#fff;padding:10px 18px;border-radius:12px;font-weight:800;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:200}
+#toast.on{opacity:1}
+@media(max-width:480px){.hero h1{font-size:32px}.hero .exp{min-width:110px;padding:14px 16px}.grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<div id="toast"></div>
 <script>
-/* ===== TRIVOZ · Demo local ===== */
-const STORAGE_KEY = 'trivoz_demo_v1';
-const WEEK = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
-const DAY_BY_INDEX = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-const STEPS = ['Objetivo', 'Teoría', 'Ejemplos', 'Vocabulario', 'Pronunciación', 'Ejercicios', 'Conversación', 'Evaluación', 'Resultado'];
-
-const LESSONS = [
-  {
-    id: 'en-a1-l1',
-    title: 'Saludos, despedidas y cortesía',
-    subtitle: 'Tu primera conversación en inglés con seguridad',
-    minutes: 25,
-    objective: 'Saludar según la hora del día, presentarte con cortesía y despedirte en inglés.',
-    theory: {
-      intro: 'En inglés el saludo cambia según la hora. Estas tres reglas te bastan para empezar.',
-      points: [
-        { title: 'Saludos según la hora', detail: 'Good morning antes del mediodía, Good afternoon de 12:00 a 6:00 p. m. y Good evening al caer la noche.', formula: 'Good morning · Good afternoon · Good evening' },
-        { title: 'Hello y Hi', detail: 'Hello sirve para casi cualquier situación. Hi es más informal, para amigos.', formula: 'Hello! / Hi!' },
-        { title: 'Good night es solo para despedirse', detail: 'Nunca lo uses al llegar. Se dice al despedirte de noche o antes de dormir.', formula: 'Good night = despedida nocturna' }
-      ]
-    },
-    examples: [
-      { en: 'Good morning! How are you today?', es: '¡Buenos días! ¿Cómo estás hoy?', note: 'Saludo educado al iniciar una clase.' },
-      { en: 'Hi, nice to meet you!', es: '¡Hola, mucho gusto!', note: 'Úsalo al conocer a alguien.' },
-      { en: 'Thank you very much. See you tomorrow!', es: 'Muchas gracias. ¡Nos vemos mañana!', note: 'Agradecer y despedirse en una sola frase.' }
-    ],
-    vocabulary: [
-      { word: 'Hello', guide: 'jelóu', es: 'Hola', example: 'Hello, everyone!' },
-      { word: 'Good morning', guide: 'gud mórnin', es: 'Buenos días', example: 'Good morning, teacher.' },
-      { word: 'Please', guide: 'plíis', es: 'Por favor', example: 'Speak slowly, please.' },
-      { word: 'Thank you', guide: 'zank iu', es: 'Gracias', example: 'Thank you for your help.' },
-      { word: 'Goodbye', guide: 'gudbái', es: 'Adiós', example: 'Goodbye, my friend!' }
-    ],
-    pronunciation: {
-      focus: 'La "th" de Thank y la "h" suave de Hello',
-      tip: 'La "h" inicial suena como un soplo suave, nunca muda. Para la "th" de Thank, pon la punta de la lengua entre los dientes y sopla.',
-      phrases: [
-        { text: 'Hello, nice to meet you.', guide: 'jelóu, nais tu míit iu' },
-        { text: 'Thank you, see you later.', guide: 'zank iu, sii iu léiter' }
-      ]
-    },
-    exercises: [
-      { id: 'l1e1', prompt: 'Llegas a clase a las 8:00 p. m. ¿Qué saludo usas?', options: ['Good night', 'Good evening', 'Good morning'], correct: 1, hint: 'Good night solo se usa para despedirse.' },
-      { id: 'l1e2', prompt: 'Completa: "Nice to ___ you!"', options: ['meet', 'morning', 'bye'], correct: 0, hint: 'Significa "conocer".' }
-    ],
-    conversation: {
-      scenario: 'Primer día en la academia TRIVOZ, a las 10:00 a. m.',
-      lines: [
-        { speaker: 'Profesora Sofía', text: 'Good morning! Welcome to TRIVOZ.', es: '¡Buenos días! Bienvenido a TRIVOZ.' },
-        { speaker: 'Profesora Sofía', text: 'How are you today?', es: '¿Cómo estás hoy?' }
-      ],
-      prompt: 'Elige la respuesta más natural:',
-      replies: [
-        { text: 'Good morning! I am great, thank you.', es: '¡Buenos días! Estoy muy bien, gracias.', ok: true, feedback: '¡Muy bien! Saludaste según la hora y respondiste con cortesía.' },
-        { text: 'Good night! Goodbye!', es: '¡Buenas noches! ¡Adiós!', ok: false, feedback: 'Es de mañana y la conversación apenas empieza. Good night no es un saludo de inicio.' }
-      ]
-    },
-    quiz: [
-      { q: '¿Qué frase usas a las 3:00 p. m. al iniciar clase?', options: ['Good afternoon', 'Good night', 'Good morning'], correct: 0, explain: 'De 12:00 a 6:00 p. m. se usa Good afternoon.' },
-      { q: '¿Qué significa "Nice to meet you"?', options: ['Hasta mañana', 'Mucho gusto en conocerte', 'Por favor, repite'], correct: 1, explain: 'Se usa al conocer a alguien por primera vez.' },
-      { q: '¿Cuándo se dice "Good night"?', options: ['Al llegar a cenar', 'Solo al despedirte de noche', 'Al despertar'], correct: 1, explain: 'Good night es una despedida nocturna.' }
-    ],
-    homework: 'Saluda en voz alta 3 veces hoy usando Good morning, Good afternoon o Good evening según la hora real.'
-  },
-  {
-    id: 'en-a1-l2',
-    title: 'Presentarte con el verbo "to be"',
-    subtitle: 'Di tu nombre, tu país y tu ocupación',
-    minutes: 30,
-    objective: 'Presentarte en inglés usando el verbo to be en afirmaciones y negaciones.',
-    theory: {
-      intro: 'El verbo to be significa "ser" o "estar". Es la base para presentarte.',
-      points: [
-        { title: 'Formas básicas', detail: 'Cada pronombre tiene su forma: I va con am; you, we y they con are; he, she e it con is.', formula: 'I am · You are · She is' },
-        { title: 'Contracciones', detail: 'En la conversación se unen: I am = I’m · you are = you’re · she is = she’s.', formula: "I'm · You're · She's" },
-        { title: 'Negación', detail: 'Pon not justo después del verbo to be.', formula: "I am not · She is not (she isn't)" }
-      ]
-    },
-    examples: [
-      { en: "Hi! My name is Angie and I'm from Peru.", es: '¡Hola! Me llamo Angie y soy de Perú.', note: '"From" indica el país de origen.' },
-      { en: 'She is a doctor. She is not a teacher.', es: 'Ella es médica. No es profesora.', note: 'Antes de una profesión en singular usamos "a".' },
-      { en: 'We are students at TRIVOZ.', es: 'Somos estudiantes en TRIVOZ.', note: 'En plural no se usa "a".' }
-    ],
-    vocabulary: [
-      { word: 'Name', guide: 'neim', es: 'Nombre', example: 'My name is Carlos.' },
-      { word: 'From', guide: 'from', es: 'De (origen)', example: 'I am from Mexico.' },
-      { word: 'Student', guide: 'STIU-dent', es: 'Estudiante', example: 'I am a student.' },
-      { word: 'Teacher', guide: 'TII-cher', es: 'Profesor o profesora', example: 'He is my teacher.' }
-    ],
-    pronunciation: {
-      focus: 'La "s" inicial de Student y las contracciones',
-      tip: 'No digas "estudent": empieza directo con la "s". En la contracción I’m el sonido es corto y fuerte: "aim".',
-      phrases: [
-        { text: "I'm a student from Spain.", guide: 'aim a STIU-dent from spéin' },
-        { text: "She's not from Canada.", guide: 'shiis not from KA-na-da' }
-      ]
-    },
-    exercises: [
-      { id: 'l2e1', prompt: 'Completa: "Laura ___ from Argentina."', options: ['am', 'are', 'is'], correct: 2, hint: 'Laura equivale a "she", y she usa is.' },
-      { id: 'l2e2', prompt: 'Elige la forma correcta: "They ___ new students."', options: ['is', 'are', 'am'], correct: 1, hint: 'They siempre usa are.' }
-    ],
-    conversation: {
-      scenario: 'Un compañero se presenta en un grupo internacional.',
-      lines: [
-        { speaker: 'Lucas', text: "Hi! I'm Lucas and I'm from Brazil. What's your name?", es: '¡Hola! Soy Lucas y soy de Brasil. ¿Cómo te llamas?' }
-      ],
-      prompt: 'Responde diciendo tu nombre y tu ocupación:',
-      replies: [
-        { text: "Hi Lucas! My name is Mateo and I'm a student.", es: '¡Hola Lucas! Mi nombre es Mateo y soy estudiante.', ok: true, feedback: '¡Perfecto! Usaste My name is, I’m y el artículo "a".' },
-        { text: 'My name are Mateo and I is student.', es: 'Frase con errores de concordancia.', ok: false, feedback: '"My name" va con is, "I" va con am y falta "a" antes de student.' }
-      ]
-    },
-    quiz: [
-      { q: '¿Cuál oración es correcta?', options: ['I is from Colombia.', 'I am from Colombia.', 'I are from Colombia.'], correct: 1, explain: '"I" siempre usa am.' },
-      { q: '¿Cómo se niega "He is a teacher"?', options: ['He not is a teacher.', 'He is not a teacher.', 'He am not a teacher.'], correct: 1, explain: 'La negación va después de is: "He is not a teacher" (o "He isn’t a teacher").' },
-      { q: '¿Qué palabra indica el país de origen?', options: ['From', 'With', 'At'], correct: 0, explain: '"I am from..." significa "Soy de...".' }
-    ],
-    homework: 'Escribe 3 oraciones sobre ti: tu nombre, tu país y tu ocupación. Usa contracciones como I’m.'
-  }
+"use strict";
+var LESSONS=[
+{title:"Saludos y cortesía",emoji:"👋",goal:"Saludar según la hora, agradecer y despedirte en inglés.",
+theory:["<b>Hello</b> funciona siempre; <b>Hi</b> es más informal y cercano.","<b>Good morning</b> antes de las 12 h · <b>Good afternoon</b> de 12 a 18 h · <b>Good evening</b> al llegar de noche.","<b>Good night</b> solo se dice al despedirte para dormir, nunca como saludo."],
+examples:[["Hello, nice to meet you!","¡Hola, mucho gusto!"],["Good morning, teacher.","Buenos días, profesor."],["Thank you very much. See you tomorrow!","Muchas gracias. ¡Hasta mañana!"]],
+vocab:[["hello","hola"],["good morning","buenos días"],["good evening","buenas noches"],["thank you","gracias"],["goodbye","adiós"],["please","por favor"],["see you later","hasta luego"],["nice to meet you","mucho gusto"]],
+tip:"La 'h' de hello suena como un soplo suave, nunca como una 'j'.",
+practice:[{q:"Llegas a una videollamada a las 8 p.m. ¿Qué saludas?",o:["Good night","Good evening","Good morning"],c:1,w:"Good evening saluda; good night despide."},{q:"Completa: «Nice to ___ you!»",o:["meet","morning","bye"],c:0,w:"«Nice to meet you» significa mucho gusto."}],
+conv:{q:"A las 10 a.m. te dicen: «Good morning! How are you?» ¿Qué respondes?",o:["Good night! Bye!","Good morning! I'm great, thank you!","Yes, I am."],c:1,w:"Saluda según la hora y responde con amabilidad."},
+quiz:[{q:"¿Cuál frase usas a las 3 p.m.?",o:["Good afternoon","Good night","Good morning"],c:0,w:"Entre 12–18 h es Good afternoon."},{q:"«Nice to meet you» significa…",o:["Hasta mañana","Mucho gusto","Por favor repite"],c:1,w:"Se usa al conocer a alguien."},{q:"¿Cuándo se dice «Good night»?",o:["Al llegar","Solo al despedirte de noche","Al despertar"],c:1,w:"Es exclusivamente una despedida nocturna."},{q:"«Please» significa…",o:["Gracias","Por favor","Hola"],c:1,w:"Thank you es gracias."}]},
+{title:"El verbo to be",emoji:"🧩",goal:"Decir quién eres, de dónde eres y cómo estás.",
+theory:["<b>I am</b> · <b>You / We / They are</b> · <b>He / She / It is</b>.","Contracciones: <b>I'm</b>, <b>You're</b>, <b>She's</b>, <b>He's</b>.","Negación: añade <b>not</b> después del verbo. She is not / She isn't."],
+examples:[["Hello! My name is Angie and I'm from Peru.","¡Hola! Me llamo Angie y soy de Perú."],["She is a doctor. She is not a teacher.","Ella es médica. No es profesora."],["We are students at TRIVOZ.","Somos estudiantes de TRIVOZ."]],
+vocab:[["name","nombre"],["from","de (origen)"],["student","estudiante"],["teacher","profesor"],["country","país"],["happy","feliz"],["tired","cansado"],["ready","listo"]],
+tip:"No digas «estudent» — empieza directamente con «sss-tudent».",
+practice:[{q:"Laura ___ from Argentina.",o:["am","are","is"],c:2,w:"Laura = She, así que lleva is."},{q:"«They ___ new students.»",o:["is","are","am"],c:1,w:"They siempre usa are."}],
+conv:{q:"Alguien dice: «Hi! What's your name?» ¿Qué respondes?",o:["My name are Pedro.","Hi! My name is Mateo.","Good night!"],c:1,w:"Usa «My name is + nombre» para presentarte."},
+quiz:[{q:"I ___ from Colombia.",o:["is","am","are"],c:1,w:"I siempre con am."},{q:"¿Cómo niegas «He is a teacher»?",o:["He not is a teacher","He is not a teacher","He am not"],c:1,w:"not va después de is."},{q:"«From» significa…",o:["Con","De (origen)","Para"],c:1,w:"I am from… = Soy de…"},{q:"«She's» es la forma corta de…",o:["She is","She has","She are"],c:0,w:"El apóstrofe indica contracción."}]},
+{title:"Números y edad",emoji:"🔢",goal:"Contar, decir tu edad y leer números de teléfono.",
+theory:["La edad se expresa con <b>to be</b>: <b>I am 25 years old</b>. Nunca uses have.","Del 13 al 19 terminan en <b>-teen</b>; las decenas en <b>-ty</b>: thirteen / thirty.","En teléfonos se lee dígito por dígito; el 0 se dice <b>oh</b>."],
+examples:[["How old are you? — I am twenty-four years old.","¿Cuántos años tienes? — Tengo 24 años."],["My phone number is five-oh-two, nine-one-seven.","Mi teléfono es 502-917."],["The class starts at seven o'clock.","La clase empieza a las siete en punto."]],
+vocab:[["age","edad"],["years old","años"],["phone number","teléfono"],["zero / oh","cero"],["fifteen","quince"],["fifty","cincuenta"],["one hundred","cien"],["o'clock","en punto"]],
+tip:"Fifteen (15) carga la fuerza al final: fif-TEEN. Fifty (50) al inicio: FIF-ty.",
+practice:[{q:"«Tengo 30 años» se dice:",o:["I have 30 years","I am 30 years old","I am have 30"],c:1,w:"La edad siempre con to be."},{q:"«Eighteen» es el número…",o:["8","18","80"],c:1,w:"Termina en -teen = 13 a 19."}],
+conv:{q:"En recepción te preguntan: «How old are you?» ¿Qué respondes?",o:["I have 26 years.","I am twenty-six years old.","I am 26."],c:1,w:"Di la edad completa con «I am ... years old»."},
+quiz:[{q:"40 se dice…",o:["fourteen","forty","four-teen"],c:1,w:"Forty es la decena de 40."},{q:"___ old is your sister?",o:["What","How","Who"],c:1,w:"How old pregunta la edad."},{q:"21 se escribe…",o:["twenty-one","twelve-one","two-one"],c:0,w:"Decena + guion + unidad."},{q:"She ___ twelve years old.",o:["has","is","have"],c:1,w:"La edad usa to be."}]},
+{title:"Presente simple y rutinas",emoji:"📅",goal:"Hablar de rutinas diarias y hacer preguntas con Where / When.",
+theory:["Con I, you, we, they el verbo <b>no cambia</b>: I study English.","Con he, she, it agrega <b>-s / -es</b>: She studies, He works.","Preguntas: <b>Where / When + do / does + sujeto</b>. Where do you live?"],
+examples:[["I study English on Mondays, Wednesdays, and Fridays.","Estudio inglés los lunes, miércoles y viernes."],["She practices pronunciation every morning.","Ella practica pronunciación cada mañana."],["Where do you live? — I live in Madrid.","¿Dónde vives? — Vivo en Madrid."]],
+vocab:[["study","estudiar"],["work","trabajar"],["live","vivir"],["every day","todos los días"],["when","cuándo"],["where","dónde"],["Monday","lunes"],["Friday","viernes"]],
+tip:"Los días de la semana en inglés siempre llevan mayúscula: Monday, Tuesday…",
+practice:[{q:"Carlos ___ Portuguese every Tuesday.",o:["study","studies","studying"],c:1,w:"Carlos = He → studies (-ies)."},{q:"¿Qué preposición antes de los días?",o:["in","on","at"],c:1,w:"on Mondays, on Fridays."}],
+conv:{q:"Emma pregunta: «When do you study English?» ¿Qué respondes?",o:["I study on Mondays and Fridays.","I studying Monday.","On Monday I study."],c:0,w:"Usa «on + día» y «at + hora»."},
+quiz:[{q:"She ___ at a school.",o:["work","works","working"],c:1,w:"She + verbo + s."},{q:"Where pregunta por…",o:["Tiempo","Lugar","Persona"],c:1,w:"Where = ¿Dónde?"},{q:"We have class ___ Wednesday.",o:["on","in","to"],c:0,w:"on + día de la semana."},{q:"¿Cuál es correcta?",o:["He study English","He studies English","He studying English"],c:1,w:"He → studies."}]},
+{title:"Frases del mundo real",emoji:"🌍",goal:"Usar frases para viajes, compras y conversaciones cotidianas.",
+theory:["<b>How much is this?</b> = ¿Cuánto cuesta esto?","<b>Can you repeat, please?</b> = ¿Puedes repetir, por favor?","<b>I don't understand yet.</b> = Todavía no entiendo (pero estoy aprendiendo)."],
+examples:[["How much is this? — It is ten dollars.","¿Cuánto cuesta? — Cuesta diez dólares."],["Can you repeat, please?","¿Puedes repetir, por favor?"],["I don't understand yet, but I'm learning!","¡Todavía no entiendo, pero estoy aprendiendo!"]],
+vocab:[["how much","cuánto cuesta"],["this","esto"],["can you repeat","puedes repetir"],["understand","entender"],["learning","aprendiendo"],["dollar","dólar"],["help","ayuda"],["excuse me","disculpe"]],
+tip:"«Excuse me» es la forma educada de llamar la atención antes de preguntar.",
+practice:[{q:"Quieres saber el precio. ¿Qué preguntas?",o:["How much is this?","What is this?","Where is this?"],c:0,w:"How much pregunta el precio."},{q:"No entiendes algo. ¿Qué dices?",o:["I don't understand yet","I no understand","No understand"],c:0,w:"La forma correcta es «I don't understand»."}],
+conv:{q:"En una tienda preguntas: «How much is this?» Te dicen: «Twenty dollars.» ¿Qué respondes?",o:["Good night!","Thank you! I'll take it.","I am twenty."],c:1,w:"Agradece y confirma."},
+quiz:[{q:"«Excuse me» se usa para…",o:["Despedirse","Llamar la atención educadamente","Agradecer"],c:1,w:"Es para iniciar una pregunta cortés."},{q:"«I don't understand yet» significa…",o:["No quiero","Todavía no entiendo","No sé hablar"],c:1,w:"«yet» = todavía."},{q:"«How much» pregunta por…",o:["Personas","Precio","Tiempo"],c:1,w:"Es para precios."},{q:"«Help» significa…",o:["Ayuda","Hola","Comida"],c:0,w:"Help = Ayuda."}]}
 ];
 
-/* ===== Estado y persistencia ===== */
-let db = loadDb();
-let screen = db.profile ? 'home' : 'welcome';
-let run = null;       // clase en curso (no se guarda hasta aprobarla)
-let flashMsg = null;  // aviso temporal
-let draft = null;     // datos del formulario por si hay un error
-const app = document.getElementById('app');
+var KCATS=[
+{id:"abc",label:"Abecedario",emoji:"🍎",color:"#3478F6",words:[["Apple","Manzana","🍎"],["Ball","Pelota","⚽"],["Cat","Gato","🐱"],["Dog","Perro","🐶"],["Fish","Pez","🐟"],["House","Casa","🏠"]],quiz:[{q:"¿Con qué letra empieza 'Apple'?",o:["A","B","C"],c:0},{q:"¿Qué palabra empieza con D?",o:["Cat","Dog","Fish"],c:1},{q:"'Elephant' empieza con…",o:["G","H","E"],c:2}]},
+{id:"num",label:"Números",emoji:"🔢",color:"#FFD447",words:[["One","Uno","1️⃣"],["Two","Dos","2️⃣"],["Three","Tres","3️⃣"],["Four","Cuatro","4️⃣"],["Five","Cinco","5️⃣"],["Six","Seis","6️⃣"]],quiz:[{q:"¿Qué número es 'Three'?",o:["5","3","2"],c:1},{q:"'Five' es…",o:["5","4","6"],c:0},{q:"¿Cómo se dice 'dos'?",o:["Ten","Four","Two"],c:2}]},
+{id:"ani",label:"Animales",emoji:"🦁",color:"#FF9F1C",words:[["Cat","Gato","🐱"],["Dog","Perro","🐶"],["Lion","León","🦁"],["Elephant","Elefante","🐘"],["Monkey","Mono","🐵"],["Rabbit","Conejo","🐰"]],quiz:[{q:"¿Cuál es 'gato'?",o:["Dog","Cat","Lion"],c:1},{q:"'Lion' es…",o:["León","Mono","Elefante"],c:0},{q:"'Rabbit' es…",o:["🐵","🐘","🐰"],c:2}]},
+{id:"col",label:"Colores",emoji:"🌈",color:"#9B5DE5",words:[["Red","Rojo","🔴"],["Blue","Azul","🔵"],["Yellow","Amarillo","🟡"],["Green","Verde","🟢"],["Pink","Rosa","🩷"],["Purple","Morado","🟣"]],quiz:[{q:"'Red' es…",o:["🔵","🔴","🟢"],c:1},{q:"¿Cómo se dice 'amarillo'?",o:["Yellow","Blue","Purple"],c:0},{q:"'Green' es…",o:["🟡","🩷","🟢"],c:2}]},
+{id:"fru",label:"Frutas",emoji:"🍓",color:"#FF3D9A",words:[["Apple","Manzana","🍎"],["Banana","Banana","🍌"],["Orange","Naranja","🍊"],["Strawberry","Fresa","🍓"],["Grapes","Uvas","🍇"],["Watermelon","Sandía","🍉"]],quiz:[{q:"¿Cuál es 'manzana'?",o:["Banana","Apple","Orange"],c:1},{q:"'Strawberry' es…",o:["Fresa","Uva","Sandía"],c:0},{q:"¿Qué fruta es 🍌?",o:["Grapes","Apple","Banana"],c:2}]}
+];
 
-function emptyProgress() {
-  return { completed: {}, points: 0, badges: [], homeworkDone: [], streak: 0, lastStudy: null };
-}
+var KEY="trivoz_v3";
+function defaultState(){return{name:"",done:{},points:0,streak:0,lastDate:"",stars:0,catsDone:{},guardian:"",pin:"1234"}}
+var S=defaultState();
+try{var raw=localStorage.getItem(KEY);if(raw)S=Object.assign(defaultState(),JSON.parse(raw))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
-function loadDb() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const data = JSON.parse(raw);
-      return {
-        profile: data.profile || null,
-        progress: { ...emptyProgress(), ...(data.progress || {}) }
-      };
-    }
-  } catch (err) {
-    // Datos dañados: empezamos de nuevo.
-  }
-  return { profile: null, progress: emptyProgress() };
-}
+var view="hero",les=null,game=null,mem=null,kCatId=null,kGameType=null,parentOK=false,kTab="khome";
 
-function saveDb() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-  } catch (err) {
-    flashMsg = { type: 'error', text: 'No se pudo guardar tu progreso en este navegador.' };
-  }
-}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+var tt;
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},2200)}
+function say(text){if(!("speechSynthesis"in window)){toast("Audio no disponible");return}speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}
+function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
 
-/* ===== Utilidades ===== */
-function esc(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  })[c]);
-}
-function isoDate(d) {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-function todayStr() {
-  return isoDate(new Date());
-}
-function addDays(date, n) {
-  const d = new Date(date);
-  d.setDate(d.getDate() + n);
-  return d;
-}
-function startOfWeek(date) {
-  const d = new Date(date);
-  d.setHours(0, 0, 0, 0);
-  return addDays(d, -((d.getDay() + 6) % 7));
-}
-function fmtDate(d) {
-  return d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
-}
-function ageFrom(birthIso) {
-  const b = new Date(birthIso + 'T00:00:00');
-  const now = new Date();
-  let age = now.getFullYear() - b.getFullYear();
-  const beforeBirthday = now.getMonth() < b.getMonth() || (now.getMonth() === b.getMonth() && now.getDate() < b.getDate());
-  if (beforeBirthday) age -= 1;
-  return age;
-}
-function doneCount() {
-  return Object.keys(db.progress.completed).length;
-}
-function percent() {
-  return Math.round((doneCount() / LESSONS.length) * 100);
-}
-function nextLesson() {
-  return LESSONS.find((l) => !db.progress.completed[l.id]) || LESSONS[0];
-}
-function currentLesson() {
-  return LESSONS.find((l) => l.id === run.id);
-}
-function flashHtml() {
-  return flashMsg ? `<div class="flash flash-${flashMsg.type}">${esc(flashMsg.text)}</div>` : '';
-}
+function logo(sz){
+return'<svg width="'+sz+'" height="'+(sz*.83)+'" viewBox="0 0 120 100" aria-label="TRIVOZ">'
++'<defs><radialGradient id="gl" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#7fd7ff"/><stop offset="60%" stop-color="#3478F6"/><stop offset="100%" stop-color="#1e3a8a"/></radialGradient></defs>'
++'<circle cx="60" cy="58" r="30" fill="url(#gl)"/>'
++'<path d="M44 48c5-4 11-3 12 2 1 3-3 5-4 8-1 4-6 5-9 1s-2-8 1-11z" fill="#20D6D2" opacity=".9"/>'
++'<path d="M68 44c6-1 10 3 9 8-1 5-5 6-7 10-2 3-5 1-5-3 1-5-2-12 3-15z" fill="#20D6D2" opacity=".7"/>'
++'<circle cx="32" cy="22" r="7" fill="#FF3D9A"/><path d="M32 30v13M32 34l-11-8M32 34l11-8" stroke="#FF3D9A" stroke-width="6" stroke-linecap="round"/>'
++'<circle cx="60" cy="14" r="7.5" fill="#9B5DE5"/><path d="M60 22v14M60 26l-12-9M60 26l12-9" stroke="#9B5DE5" stroke-width="6" stroke-linecap="round"/>'
++'<circle cx="88" cy="22" r="7" fill="#20D6D2"/><path d="M88 30v13M88 34l-11-8M88 34l11-8" stroke="#20D6D2" stroke-width="6" stroke-linecap="round"/>'
++'</svg>';}
 
-/* ===== Componentes visuales ===== */
-function globe(size) {
-  const s = Math.round(size * 0.92);
-  return `
-    <svg class="globe" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="21" fill="#3478F6"/>
-      <path d="M14 15c4-4 10-3 11 1 1 3-3 5-4 8-1 4-5 5-8 1s-1-8 1-10z" fill="#20D6D2"/>
-      <path d="M29 12c5-1 10 3 9 8s-6 5-8 9c-2 3-5 1-5-3 1-5-1-12 4-14z" fill="#20D6D2" opacity=".75"/>
-      <ellipse cx="19" cy="14" rx="7" ry="4" fill="#fff" opacity=".25" transform="rotate(-20 19 14)"/>
-    </svg>`;
-}
-function logo(size) {
-  const big = size === 'lg';
-  const fig = big ? 120 : 62;
-  const word = big ? 56 : 26;
-  return `
-    <div class="logo ${big ? 'col' : 'row'}">
-      <svg width="${fig}" height="${Math.round(fig * 0.52)}" viewBox="0 0 120 62" aria-hidden="true">
-        <circle cx="24" cy="16" r="7" fill="#FF3D9A"/>
-        <path d="M24 24v13M24 27l-11-8M24 27l11-8" stroke="#FF3D9A" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="60" cy="10" r="7.5" fill="#9B5DE5"/>
-        <path d="M60 19v14M60 22l-12-9M60 22l12-9" stroke="#9B5DE5" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="96" cy="16" r="7" fill="#20D6D2"/>
-        <path d="M96 24v13M96 27l-11-8M96 27l11-8" stroke="#20D6D2" stroke-width="6" stroke-linecap="round"/>
-      </svg>
-      <div>
-        <div class="wordmark" style="font-size:${word}px"><span>TRIV</span>${globe(word)}<span>Z</span></div>
-        ${big ? '<div class="tagline" style="margin-top:6px">Tres voces. Un mundo.</div>' : ''}
-      </div>
-    </div>`;
-}
-function ring(pct) {
-  const r = 40;
-  const c = 2 * Math.PI * r;
-  return `
-    <div class="ring">
-      <svg width="100" height="100" viewBox="0 0 100 100" aria-hidden="true">
-        <defs>
-          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#9B5DE5"/>
-            <stop offset="100%" stop-color="#20D6D2"/>
-          </linearGradient>
-        </defs>
-        <circle cx="50" cy="50" r="${r}" stroke="#E9D5FF" stroke-width="10" fill="none"/>
-        <circle cx="50" cy="50" r="${r}" stroke="url(#ringGrad)" stroke-width="10" fill="none"
-          stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}"
-          stroke-dashoffset="${(c * (1 - pct / 100)).toFixed(1)}" transform="rotate(-90 50 50)"/>
-      </svg>
-      <span>${pct}%</span>
-    </div>`;
-}
+function renderHero(){
+return'<div class="hero">'+logo(120)+'<h1>TRIVOZ</h1><p class="tagline">Tres voces. Un mundo.</p>'
++'<div class="pill-cta">Aprende · Conversa · Conecta</div>'
++'<div class="btn-row"><button class="btn y" data-a="go-reg">Crear cuenta</button>'
++(S.name?'<button class="btn ghost" data-a="go-home" style="color:var(--m);border-color:#fff">Entrar como '+esc(S.name)+'</button>':'')+'</div>'
++'<div class="exp-row">'
++'<div class="exp adult" data-a="exp-a"><b>👥 Adultos</b><small>18+</small></div>'
++'<div class="exp kids" data-a="exp-k"><b>🧒 Kids</b><small>Seguro</small></div></div>'
++'<small>Demo educativa · funciona sin internet · datos en tu navegador</small></div>';}
 
-/* ===== Plan de estudio y progreso ===== */
-function buildPlan() {
-  const { days, time } = db.profile;
-  const plan = [];
-  let cursor = new Date();
-  cursor.setHours(0, 0, 0, 0);
-  LESSONS.forEach((lesson) => {
-    let guard = 0;
-    while (!days.includes(DAY_BY_INDEX[cursor.getDay()]) && guard < 14) {
-      cursor = addDays(cursor, 1);
-      guard += 1;
-    }
-    plan.push({ lesson, date: new Date(cursor), time });
-    cursor = addDays(cursor, 1);
-  });
-  return plan;
-}
-function grantBadge(name) {
-  if (!db.progress.badges.includes(name)) db.progress.badges.push(name);
-}
-function updateStreak() {
-  const pr = db.progress;
-  const today = todayStr();
-  if (pr.lastStudy === today) return;
-  const yesterday = isoDate(addDays(new Date(), -1));
-  pr.streak = pr.lastStudy === yesterday ? pr.streak + 1 : 1;
-  pr.lastStudy = today;
-  if (pr.streak >= 3) grantBadge('Racha de 3 días');
-}
-function recordPass(lesson, score) {
-  const pr = db.progress;
-  const previous = pr.completed[lesson.id];
-  pr.completed[lesson.id] = {
-    score: Math.max(score, previous ? previous.score : 0),
-    date: todayStr()
-  };
-  if (!previous) {
-    pr.points += 50;
-    grantBadge('Primera clase aprobada');
-  }
-  if (doneCount() === LESSONS.length) grantBadge('Plan A1 completo');
-  updateStreak();
-  saveDb();
-}
-function completeHomework(lessonId) {
-  const pr = db.progress;
-  if (pr.homeworkDone.includes(lessonId)) return;
-  pr.homeworkDone.push(lessonId);
-  pr.points += 10;
-  saveDb();
-  flashMsg = { type: 'success', text: '¡Tarea registrada! +10 puntos.' };
-  render();
-}
+function renderRegister(){
+return'<div class="wrap"><div class="row sp" style="margin-bottom:10px"><button class="btn ghost" data-a="hero" style="padding:8px 14px">←</button><b style="color:var(--d);font-size:18px">Tu perfil TRIVOZ</b><span></span></div>'
++'<div class="card"><h2>¿Cómo te llamas?</h2><form id="rf"><input id="nm" maxlength="30" placeholder="Tu nombre" autocomplete="off">'
++'<button class="btn full" type="submit" style="margin-top:12px">Entrar a mi academia</button></form>'
++'<p class="tag" style="margin-top:10px">Demo local: tus datos se guardan solo en este navegador.</p></div></div>';}
 
-/* ===== Navegación ===== */
-function go(next) {
-  screen = next;
-  flashMsg = null;
-  if (next !== 'lesson') run = null;
-  window.scrollTo(0, 0);
-  render();
-}
-function startLesson(id) {
-  run = { id, step: 0, exercises: {}, convo: null, quiz: {}, result: null };
-  go('lesson');
-}
-function resetDemo() {
-  if (!confirm('¿Borrar tu perfil y tu progreso de esta demo en este navegador?')) return;
-  db = { profile: null, progress: emptyProgress() };
-  saveDb();
-  run = null;
-  draft = null;
-  go('welcome');
-}
-function speak(text) {
-  if (!('speechSynthesis' in window)) {
-    flashMsg = { type: 'info', text: 'Tu navegador no tiene voz disponible. Usa la guía de pronunciación escrita.' };
-    return render();
-  }
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-US';
-  utterance.rate = 0.9;
-  window.speechSynthesis.speak(utterance);
-}
+function renderAdultHome(){
+var doneCount=Object.keys(S.done).length;
+var pct=Math.round(doneCount/LESSONS.length*100);
+var lessonCards=LESSONS.map(function(x,i){
+var done=S.done[i]!=null;var open=(i===0)||(S.done[i-1]!=null);
+return'<div class="card row sp'+(open?'':' locked')+'"><div class="row"><span style="font-size:32px">'+x.emoji+'</span>'
++'<div><b style="color:var(--d)">'+(i+1)+'. '+x.title+'</b><br><small style="color:#6b6390">'+(done?"✅ "+S.done[i]+"%":open?"Pendiente":"Completa la anterior")+'</small></div></div>'
++'<button class="btn'+(done?' ghost':'')+'" data-a="open-les" data-i="'+i+'"'+(open?'':' disabled')+'>'+(done?"Repasar":"Empezar")+'</button></div>';
+}).join("");
+return'<div class="wrap"><div class="row sp"><div class="row" style="gap:6px">'+logo(32)+'<b style="font-size:18px;color:var(--d)">TRIVOZ</b></div><span class="pill">⭐ '+S.points+' pts</span></div>'
++'<div class="card"><h1>¡Hola, '+esc(S.name)+'! 👋</h1><p class="tag">Tu progreso en Inglés A1</p>'
++'<div class="bar" style="margin:10px 0"><i style="width:'+pct+'%"></i></div>'
++'<div class="row sp" style="font-size:13px;font-weight:800;color:var(--d)"><span>'+pct+'% completado</span><span>🔥 Racha: '+S.streak+' día(s)</span></div></div>'
++'<h2 style="margin:14px 0 4px">Tu plan de inglés</h2>'+lessonCards
++'<div class="card"><b style="color:var(--m)">🎮 Desafío rápido</b><p class="tag" style="margin:4px 0 8px">Acierta la traducción y gana +10 pts</p><button class="btn r full" data-a="start-game">Jugar ahora</button></div>'
++'<p class="tag" style="text-align:center;margin-top:14px">Demo local · <a href="#" data-a="reset" style="color:var(--r)">borrar datos</a></p></div>';}
 
-/* ===== Pantallas ===== */
-function shell(content, tab) {
-  const tabs = [
-    ['home', 'Inicio', '🏠'],
-    ['academy', 'Academia', '📚'],
-    ['calendar', 'Calendario', '📅'],
-    ['progress', 'Progreso', '📈'],
-    ['profile', 'Perfil', '👤']
-  ];
-  const initial = esc(db.profile.name.charAt(0).toUpperCase());
-  return `
-    <header class="topbar">
-      ${logo('sm')}
-      <button class="avatar" data-go="profile" aria-label="Ver mi perfil">${initial}</button>
-    </header>
-    <main class="page">
-      ${flashHtml()}
-      ${content}
-    </main>
-    <nav class="bottomnav">
-      ${tabs.map(([id, label, icon]) => `
-        <button class="${tab === id ? 'active' : ''}" data-go="${id}">
-          <span>${icon}</span>${label}
-        </button>`).join('')}
-    </nav>`;
-}
+var STEP_LABELS=["Objetivo","Teoría","Ejemplos","Vocabulario","Pronunciación","Ejercicios","Conversación","Evaluación","Resultado"];
 
-function viewWelcome() {
-  return `
-    <section class="hero">
-      ${logo('lg')}
-      <p class="pill">Aprende • Conversa • Conecta</p>
-      <div class="hero-box">
-        <p><b>Empieza tu aventura de idiomas</b></p>
-        <button class="btn btn-yellow wide" data-go="register">Crear perfil de estudio</button>
-        <p class="note">Versión de demostración: tu perfil y progreso se guardan solo en este navegador. Todavía no es un registro seguro en la nube. TRIVOZ Kids llegará en una etapa posterior.</p>
-      </div>
-      <div class="monuments" aria-hidden="true">🗼 🕰️ 🗽</div>
-    </section>`;
-}
+function choices(g,i,q){var ch=les.ans[g][i];
+return q.o.map(function(o,oi){var cls="opt";if(ch!==null){if(oi===q.c)cls+=" ok";else if(oi===ch)cls+=" bad"}
+return'<button class="'+cls+'" data-a="pick" data-g="'+g+'" data-i="'+i+'" data-o="'+oi+'"'+(ch!==null?" disabled":"")+'>'+esc(o)+'</button>'}).join("");}
 
-function viewRegister() {
-  const d = draft || { name: '', birth: '', goal: '', time: '19:00', days: ['Lun', 'Mié', 'Vie'] };
-  return `
-    <main class="page narrow">
-      <button class="btn btn-ghost" data-go="welcome">← Volver</button>
-      <h1>Crea tu perfil</h1>
-      <p class="muted">Solo tomará un minuto. Puedes cambiar tu plan después.</p>
-      ${flashHtml()}
-      <form id="registerForm" class="card">
-        <label class="field">
-          <span>Tu nombre</span>
-          <input name="name" maxlength="40" required value="${esc(d.name)}" placeholder="Ej. Angie">
-        </label>
-        <label class="field">
-          <span>Fecha de nacimiento (18 años o más)</span>
-          <input type="date" name="birth" required max="${todayStr()}" value="${esc(d.birth)}">
-        </label>
-        <div class="field">
-          <span>Idioma y nivel</span>
-          <p class="muted small">Inglés · A1 Principiante. Otros idiomas y niveles llegarán con su contenido.</p>
-        </div>
-        <label class="field">
-          <span>Objetivo (opcional)</span>
-          <input name="goal" maxlength="80" value="${esc(d.goal)}" placeholder="Ej. Viajar y hablar con amigos">
-        </label>
-        <div class="field">
-          <span>Días de estudio</span>
-          <div class="chips">
-            ${WEEK.map((day) => `
-              <label class="chip">
-                <input type="checkbox" name="days" value="${day}" ${d.days.includes(day) ? 'checked' : ''}>${day}
-              </label>`).join('')}
-          </div>
-        </div>
-        <label class="field">
-          <span>Hora de estudio</span>
-          <input type="time" name="time" required value="${esc(d.time)}">
-        </label>
-        <button type="submit" class="btn btn-primary wide">Crear perfil y empezar</button>
-      </form>
-    </main>`;
-}
+function feedback(g,i,q){var ch=les.ans[g][i];if(ch===null)return"";
+var ok=ch===q.c;
+return'<p style="font-size:13px;font-weight:800;margin:8px 0 0;color:'+(ok?"#0b8a55":"#c2265c")+'">'+(ok?"✅ ¡Correcto! ":"❌ Correcta: «"+esc(q.o[q.c])+"». ")+(q.w||"")+'</p>';}
 
-function viewHome() {
-  const p = db.profile;
-  const pr = db.progress;
-  const pct = percent();
-  const next = nextLesson();
-  const allDone = doneCount() === LESSONS.length;
-  return `
-    <h1>¡Hola, ${esc(p.name)}! 👋</h1>
-    <p class="muted">Tu próximo idioma te espera</p>
-    <section class="card progress-card">
-      ${ring(pct)}
-      <div class="grow">
-        <div class="muted small">Idioma y nivel</div>
-        <div><b>Inglés · A1 Principiante</b></div>
-        <div class="muted small" style="margin:6px 0">${pr.streak} día(s) de racha · ${pr.points} puntos</div>
-        <button class="btn btn-primary" data-open="${next.id}">${allDone ? 'Repasar el plan' : 'Continuar: ' + esc(next.title)} ▶</button>
-      </div>
-    </section>
-    <h2>Explora</h2>
-    <div class="tiles">
-      <button class="tile t-purple" data-go="academy">
-        <span class="ico">📚</span>
-        <span class="tile-text"><b>Mi academia</b><small>Inglés A1 · 9 pasos</small></span>
-      </button>
-      <button class="tile t-yellow" data-go="calendar">
-        <span class="ico">📅</span>
-        <span class="tile-text"><b>Mi plan de estudio</b><small>${esc(p.days.join(', '))}</small></span>
-      </button>
-      <button class="tile t-turq" data-go="progress">
-        <span class="ico">📈</span>
-        <span class="tile-text"><b>Mi progreso</b><small>${pr.points} puntos</small></span>
-      </button>
-      <button class="tile t-pink" data-go="profile">
-        <span class="ico">👤</span>
-        <span class="tile-text"><b>Mi perfil</b><small>Datos de la demo</small></span>
-      </button>
-    </div>
-    <div class="card soft small" style="margin-top:14px">
-      <b>Próximamente:</b> comunidad, videollamadas, TRIVOZ Kids y más idiomas. Todavía no están conectados.
-    </div>`;
-}
+function allAnswered(g){return les.ans[g].every(function(a){return a!==null})}
 
-function viewAcademy() {
-  return `
-    <h1>Academia · Inglés A1</h1>
-    <p class="muted">Cada clase tiene 9 pasos: primero aprendes y practicas, y al final te evalúas.</p>
-    ${LESSONS.map((l, i) => {
-      const done = db.progress.completed[l.id];
-      return `
-        <article class="card lesson-item">
-          <div class="num">${i + 1}</div>
-          <div class="grow">
-            <b>${esc(l.title)}</b>
-            <span class="muted-block">${esc(l.subtitle)} · ${l.minutes} min</span>
-          </div>
-          ${done ? `<span class="badge-ok">✓ ${done.score}%</span>` : ''}
-          <button class="btn btn-primary btn-small" data-open="${l.id}">${done ? 'Repasar' : 'Iniciar'}</button>
-        </article>`;
-    }).join('')}
-    <p class="muted small">Más unidades, niveles (A2 a C2) y otros idiomas se añadirán con su contenido completo.</p>`;
-}
+function renderLesson(){
+var x=LESSONS[les.i],s=les.step,body="";
+if(s===0)body='<div class="card"><div class="emoji">'+x.emoji+'</div><h2 style="text-align:center">'+x.title+'</h2><p style="text-align:center;font-weight:800;color:var(--d)">'+x.goal+'</p><p class="tag" style="text-align:center">Metodología TRIVOZ: primero aprendes, al final evalúas.</p></div>';
+if(s===1)body=x.theory.map(function(t,i){return'<div class="card"><b style="color:var(--m)">Idea '+(i+1)+'</b><p style="margin:6px 0 0">'+t+'</p></div>'}).join("");
+if(s===2)body=x.examples.map(function(e){return'<div class="card row sp"><div><b>'+e[0]+'</b><br><span style="color:#6b6390">'+e[1]+'</span></div><button class="say" data-a="say" data-t="'+esc(e[0])+'">🔊</button></div>'}).join("");
+if(s===3)body='<div class="grid">'+x.vocab.map(function(w){return'<button class="tile" data-a="say" data-t="'+esc(w[0])+'"><span style="font-size:20px">🔊</span>'+w[0]+'<small>'+w[1]+'</small></button>'}).join("")+'</div><p class="tag" style="text-align:center">Toca cada tarjeta y repite en voz alta.</p>';
+if(s===4)body='<div class="note">💡 '+x.tip+'</div>'+x.examples.map(function(e){return'<div class="card row sp"><b>'+e[0]+'</b><button class="say" data-a="say" data-t="'+esc(e[0])+'">🔊</button></div>'}).join("")+'<p class="tag" style="text-align:center">Escucha y repite despacio.</p>';
+if(s===5)body=x.practice.map(function(q,i){return'<div class="card"><b>'+q.q+'</b>'+choices("prac",i,q)+feedback("prac",i,q)+'</div>'}).join("");
+if(s===6)body='<div class="card"><b>'+x.conv.q+'</b>'+choices("conv",0,x.conv)+feedback("conv",0,x.conv)+'</div>';
+if(s===7)body=x.quiz.map(function(q,i){return'<div class="card"><b>'+(i+1)+'. '+q.q+'</b>'+choices("quiz",i,q)+feedback("quiz",i,q)+'</div>'}).join("");
+if(s===8){var r=les.res;
+body='<div class="card" style="text-align:center"><div class="emoji">'+(r.pass?"🏆":"💪")+'</div><div class="big">'+r.score+'%</div>'
++'<h2>'+(r.pass?"¡Clase aprobada!":"Casi lo logras")+'</h2>'
++'<p style="color:#6b6390">'+(r.pass?(r.earn?"Ganaste +"+r.earn+" puntos":"Ya tenías los puntos de esta clase"):"Necesitas 75%. Repasa y vuelve a intentarlo.")+'</p>'
++'<div class="row" style="justify-content:center;margin-top:12px">'+(r.pass?"":'<button class="btn" data-a="open-les" data-i="'+les.i+'">Repetir</button>')
++'<button class="btn ghost" data-a="home">Volver</button></div></div>';}
+var okToAdvance=s===5?allAnswered("prac"):s===6?allAnswered("conv"):s===7?allAnswered("quiz"):true;
+var nav=s<8?'<div class="row sp" style="margin-top:12px"><button class="btn ghost" data-a="step" data-v="-1"'+(s===0?" disabled":"")+'>← Atrás</button>'
++(s===7?'<button class="btn y" data-a="finish"'+(okToAdvance?"":" disabled")+'>Entregar evaluación</button>'
+:'<button class="btn" data-a="step" data-v="1"'+(okToAdvance?"":" disabled")+'>Siguiente →</button>')+'</div>':"";
+var dots=STEP_LABELS.map(function(_,i){return'<i class="'+(i<=s?"on":"")+'"></i>'}).join("");
+return'<div class="wrap"><div class="row sp" style="margin-bottom:4px"><button class="btn ghost" data-a="home" style="padding:8px 14px">✕</button>'
++'<div><b style="color:var(--d)">'+x.title+'</b><br><small class="tag">Paso '+(s+1)+' de 9 · '+STEP_LABELS[s]+'</small></div></div>'
++'<div class="dots">'+dots+'</div>'+body+nav+'</div>';}
 
-function viewLesson() {
-  const lesson = currentLesson();
-  const s = run.step;
-  const resultReady = Boolean(run.result);
-  return `
-    <button class="btn btn-ghost" data-go="academy">← Volver a la academia</button>
-    <h1>${esc(lesson.title)}</h1>
-    <p class="muted">${esc(lesson.subtitle)}</p>
-    <nav class="steps">
-      ${STEPS.map((name, i) => {
-        const locked = i === 8 && !resultReady;
-        return `<button class="step ${i === s ? 'on' : ''}" data-step="${i}" ${locked ? 'disabled' : ''}>${i + 1}. ${name}</button>`;
-      }).join('')}
-    </nav>
-    <section class="card">${stepContent(lesson, s)}</section>
-    ${s < 7 ? `
-      <div class="lesson-controls">
-        <button class="btn btn-ghost" data-prev ${s === 0 ? 'disabled' : ''}>← Anterior</button>
-        <button class="btn btn-primary" data-next>Siguiente →</button>
-      </div>` : `
-      <div class="lesson-controls">
-        <button class="btn btn-ghost" data-prev>← Anterior</button>
-      </div>`}`;
-}
+function initGame(){var flat=[];
+LESSONS.forEach(function(l){l.vocab.forEach(function(v){flat.push({en:v[0],es:v[1]})})});
+game={rounds:shuffle(flat).slice(0,8).map(function(item){
+var others=shuffle(flat.filter(function(f){return f.en!==item.en})).slice(0,2);
+return{es:item.es,answer:item.en,options:shuffle([{en:item.en},{en:others[0].en},{en:others[1].en}])};}),
+idx:0,score:0,msg:"",done:false};}
 
-function stepContent(lesson, s) {
-  if (s === 0) return `
-    <span class="tag">1 · Objetivo educativo</span>
-    <h2>¿Qué lograrás en esta clase?</h2>
-    <p class="objective">${esc(lesson.objective)}</p>
-    <p class="muted small">Duración estimada: ${lesson.minutes} minutos. Primero aprendes y practicas; al final te evaluamos.</p>`;
+function renderGame(){
+if(!game)return renderAdultHome();
+if(game.done){return'<div class="wrap"><div class="card" style="text-align:center"><div class="emoji">🎉</div>'
++'<h2>¡Desafío terminado!</h2><p>Tu puntaje: <b style="color:var(--m);font-size:24px">'+game.score+'/'+game.rounds.length+'</b></p>'
++'<button class="btn full" data-a="home" style="margin-top:12px">Volver al inicio</button></div></div>';}
+var q=game.rounds[game.idx];
+return'<div class="wrap"><div class="row sp"><button class="btn ghost" data-a="home" style="padding:8px 14px">←</button><b style="color:var(--d)">🎮 Desafío A1</b><span class="pill">'+(game.idx+1)+'/'+game.rounds.length+'</span></div>'
++'<div class="card"><div class="tag">¿Cómo se dice en inglés?</div><h2 style="margin:6px 0">"'+esc(q.es)+'"</h2>'
++'<div class="row" style="margin:10px 0">'+q.options.map(function(o,oi){return'<button class="btn ghost" data-a="gpick" data-o="'+oi+'" style="flex:1;min-width:120px">'+esc(o.en)+'</button>'}).join("")+'</div>'
++(game.msg?'<div class="note" style="margin:0">'+game.msg+'</div>':"")+'</div></div>';}
 
-  if (s === 1) return `
-    <span class="tag">2 · Explicación</span>
-    <p>${esc(lesson.theory.intro)}</p>
-    ${lesson.theory.points.map((p) => `
-      <div class="rule">
-        <h3>${esc(p.title)}</h3>
-        <p>${esc(p.detail)}</p>
-        <code>${esc(p.formula)}</code>
-      </div>`).join('')}`;
+function renderCalendar(){
+var days=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+var plan=[{d:days[0],h:"19:00",lesson:0},{d:days[2],h:"19:00",lesson:1},{d:days[4],h:"19:00",lesson:2},{d:days[1],h:"19:00",lesson:3},{d:days[3],h:"19:00",lesson:4}];
+return'<div class="wrap"><h2>📅 Mi calendario</h2><p class="tag">Plan semanal · se adapta a tu ritmo</p>'
++plan.map(function(p){var done=S.done[p.lesson]!=null;var L=LESSONS[p.lesson];
+return'<div class="card row sp"><div><b style="color:var(--d)">'+p.d+' · '+p.h+'</b><br><span style="color:#6b6390">'+L.emoji+' '+L.title+'</span></div>'
++'<span class="badge '+(done?'g':'p')+'">'+(done?"Completada":"Pendiente")+'</span></div>';}).join("")
++'<div class="note">💡 Al aprobar cada clase, tu progreso se actualiza automáticamente.</div></div>';}
 
-  if (s === 2) return `
-    <span class="tag">3 · Ejemplos</span>
-    ${lesson.examples.map((ex) => `
-      <div class="example">
-        <div>
-          <b>${esc(ex.en)}</b>
-          <div class="es">${esc(ex.es)}</div>
-          <small class="muted">${esc(ex.note)}</small>
-        </div>
-        <button class="btn btn-blue btn-small" data-speak="${esc(ex.en)}">🔊 Escuchar</button>
-      </div>`).join('')}`;
+function renderProgress(){
+var doneCount=Object.keys(S.done).length;
+var pct=Math.round(doneCount/LESSONS.length*100);
+return'<div class="wrap"><h2>📊 Mi progreso</h2>'
++'<div class="card row sp"><div style="text-align:center"><div class="tag">Puntos</div><div class="big" style="font-size:36px">'+S.points+'</div></div>'
++'<div style="text-align:center"><div class="tag">Clases</div><div class="big" style="font-size:36px">'+doneCount+'/'+LESSONS.length+'</div></div>'
++'<div style="text-align:center"><div class="tag">Racha</div><div class="big" style="font-size:36px">'+S.streak+'</div></div></div>'
++'<div class="card"><div class="tag">Completado</div><div class="bar" style="margin:8px 0"><i style="width:'+pct+'%"></i></div><b>'+pct+'%</b></div>'
++'<div class="card"><b style="color:var(--m)">🏅 Insignias</b><div class="row" style="margin-top:8px">'
++(S.points>=50?'<span class="badge y">🌟 Primeros 50 pts</span>':'<span class="badge y" style="opacity:.4">🌟 50 pts</span>')
++(S.points>=150?'<span class="badge y">🔥 150 pts</span>':'<span class="badge y" style="opacity:.4">🔥 150 pts</span>')
++(doneCount>=3?'<span class="badge y">🎓 3 clases</span>':'<span class="badge y" style="opacity:.4">🎓 3 clases</span>')
++(doneCount>=5?'<span class="badge y">🏆 5 clases</span>':'<span class="badge y" style="opacity:.4">🏆 5 clases</span>')+'</div></div></div>';}
 
-  if (s === 3) return `
-    <span class="tag">4 · Vocabulario</span>
-    <div class="vocab-grid">
-      ${lesson.vocabulary.map((v) => `
-        <div class="vocab">
-          <div class="vw">${esc(v.word)}</div>
-          <div class="guide">${esc(v.guide)}</div>
-          <div><b>${esc(v.es)}</b></div>
-          <small class="muted">Ej: ${esc(v.example)}</small>
-          <div style="margin-top:8px">
-            <button class="btn btn-small btn-primary" data-speak="${esc(v.word)}">🔊 Escuchar</button>
-          </div>
-        </div>`).join('')}
-    </div>`;
+function renderProfile(){
+return'<div class="wrap"><h2>👤 Mi perfil</h2>'
++'<div class="card"><div class="row"><div style="width:56px;height:56px;border-radius:16px;background:var(--m);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900">'+esc(S.name.charAt(0).toUpperCase())+'</div>'
++'<div><b style="font-size:18px;color:var(--d)">'+esc(S.name)+'</b><br><small style="color:#6b6390">Estudiante · Inglés A1</small></div></div></div>'
++'<div class="card"><b>Idioma:</b> Inglés (A1)<br><b>Nivel:</b> Principiante<br><b>Puntos:</b> '+S.points+'</div>'
++'<button class="btn ghost full" data-a="hero" style="margin-top:12px">Volver al inicio</button>'
++'<button class="btn r full" data-a="reset" style="margin-top:8px">Borrar mis datos</button></div>';}
 
-  if (s === 4) return `
-    <span class="tag">5 · Pronunciación</span>
-    <div class="dark-box"><b>Foco:</b> ${esc(lesson.pronunciation.focus)}<p>${esc(lesson.pronunciation.tip)}</p></div>
-    ${lesson.pronunciation.phrases.map((ph) => `
-      <div class="example">
-        <div>
-          <b>${esc(ph.text)}</b>
-          <div class="guide">Guía: ${esc(ph.guide)}</div>
-        </div>
-        <button class="btn btn-blue btn-small" data-speak="${esc(ph.text)}">🔊 Escuchar</button>
-      </div>`).join('')}
-    <p class="muted small">Repite en voz alta, despacio. La evaluación automática de tu voz llegará con la etapa de inteligencia artificial.</p>`;
+function renderKidsHome(){
+return'<div class="kidsbg"><div class="topbar"><div class="row">'+logo(28)+'<span class="badge" style="background:var(--r);color:#fff">KIDS</span></div>'
++'<div class="row"><span class="stars">⭐ '+S.stars+'</span><button class="btn ghost" data-a="hero" style="padding:6px 12px;font-size:12px">Salir</button></div></div>'
++'<div class="wrap"><h2>¡Hola, pequeño explorador! 🤩</h2><p class="tag">¿Qué quieres aprender hoy?</p>'
++'<div class="grid" style="margin:12px 0">'+KCATS.map(function(c){var done=S.catsDone[c.id];
+return'<button class="tile" data-a="kcat" data-id="'+c.id+'" style="background:'+c.color+';color:#fff;min-height:110px;position:relative">'
++(done?'<span style="position:absolute;top:6px;right:8px;font-size:16px">✅</span>':'')
++'<span style="font-size:38px">'+c.emoji+'</span><span style="font-size:13px;font-weight:900">'+c.label+'</span></button>';}).join("")+'</div>'
++'<div class="card" style="text-align:center;border:2px solid var(--t)"><b style="color:var(--d)">🎮 Juegos</b>'
++'<div class="row" style="margin-top:10px;justify-content:center">'
++'<button class="btn r" data-a="kgm" data-g="mem">🃏 Memoria</button>'
++'<button class="btn b" data-a="kgm" data-g="listen">👂 Escucha</button>'
++'<button class="btn t" data-a="kgm" data-g="spell">✏️ Palabra</button></div></div>'
++'<div class="card" style="text-align:center"><b style="color:var(--d)">👨‍👩‍👧 Familia</b><br><button class="btn ghost" data-a="kparent" style="margin-top:8px">🔐 Panel de padres</button></div></div></div>';}
 
-  if (s === 5) return exercisesHtml(lesson);
-  if (s === 6) return conversationHtml(lesson);
-  if (s === 7) return quizHtml(lesson);
-  return run.result ? resultHtml(lesson) : quizHtml(lesson);
-}
+function renderKidsCategory(){
+var c=KCATS.find(function(x){return x.id===kCatId});
+if(!c)return renderKidsHome();
+var done=S.catsDone[c.id];
+return'<div class="kidsbg"><div class="topbar"><button class="btn ghost" data-a="khome" style="padding:6px 12px;font-size:12px">←</button><b style="color:var(--d)">'+c.emoji+' '+c.label+'</b><span class="stars">⭐ '+S.stars+'</span></div>'
++'<div class="wrap"><h2>Aprende palabras</h2>'
++'<div class="grid">'+c.words.map(function(w){return'<button class="tile" data-a="say" data-t="'+esc(w[0])+'"><span style="font-size:32px">'+w[2]+'</span><b>'+w[0]+'</b><small>'+w[1]+'</small></button>';}).join("")+'</div>'
++'<h2 style="margin-top:16px">¿Recuerdas?</h2>'
++c.quiz.map(function(q,i){return'<div class="card"><b>'+q.q+'</b>'+q.o.map(function(o,oi){return'<button class="opt" data-a="kpick" data-c="'+c.id+'" data-i="'+i+'" data-o="'+oi+'">'+esc(o)+'</button>';}).join("")+'</div>';}).join("")
++(done?'<div class="note">✅ ¡Ya completaste esta categoría! (+5⭐)</div>':"")
++'<button class="btn r full" data-a="khome" style="margin-top:12px">Volver</button></div></div>';}
 
-function exercisesHtml(lesson) {
-  return `
-    <span class="tag">6 · Ejercicios interactivos</span>
-    ${lesson.exercises.map((ex, i) => {
-      const sel = run.exercises[ex.id];
-      const answered = sel !== undefined;
-      return `
-        <div class="exercise">
-          <b>${i + 1}. ${esc(ex.prompt)}</b>
-          <div class="options">
-            ${ex.options.map((opt, j) => {
-              let cls = '';
-              if (answered && j === ex.correct) cls = 'ok';
-              else if (answered && j === sel) cls = 'bad';
-              return `<button class="opt ${cls}" data-ex="${ex.id}" data-idx="${j}">${esc(opt)}</button>`;
-            }).join('')}
-          </div>
-          ${answered ? `<p class="${sel === ex.correct ? 'okText' : 'badText'}">${sel === ex.correct ? '¡Correcto!' : 'Pista: ' + esc(ex.hint)}</p>` : ''}
-        </div>`;
-    }).join('')}`;
-}
+function initMemory(){
+var allWords=[];KCATS.forEach(function(c){c.words.forEach(function(w){allWords.push(w)})});
+var picked=shuffle(allWords).slice(0,6);var cards=[];
+picked.forEach(function(w){cards.push({id:w[0]+"-w",pair:w[0],kind:"word",text:w[0]});cards.push({id:w[0]+"-e",pair:w[0],kind:"emoji",text:w[2]})});
+mem={cards:shuffle(cards),flipped:[],matched:[]};}
 
-function conversationHtml(lesson) {
-  const c = lesson.conversation;
-  return `
-    <span class="tag">7 · Conversación práctica</span>
-    <div class="scenario">${esc(c.scenario)}</div>
-    ${c.lines.map((l) => `
-      <div class="bubble">
-        <b>${esc(l.speaker)}</b>
-        <div>${esc(l.text)}</div>
-        <small class="muted">${esc(l.es)}</small>
-        <div style="margin-top:6px">
-          <button class="btn btn-small btn-blue" data-speak="${esc(l.text)}">🔊 Escuchar</button>
-        </div>
-      </div>`).join('')}
-    <p><b>${esc(c.prompt)}</b></p>
-    ${c.replies.map((r, i) => {
-      const picked = run.convo === i;
-      const cls = picked ? (r.ok ? 'ok' : 'bad') : '';
-      return `
-        <button class="reply ${cls}" data-reply="${i}">
-          <b>${esc(r.text)}</b>
-          <small>${esc(r.es)}</small>
-          ${picked ? `<em>${esc(r.feedback)}</em>` : ''}
-        </button>`;
-    }).join('')}`;
-}
+function renderKidsGame(){
+if(kGameType==="mem")return renderMemGame();
+if(kGameType==="listen")return renderListenGame();
+if(kGameType==="spell")return renderSpellGame();
+return renderKidsHome();}
 
-function quizHtml(lesson) {
-  const total = lesson.quiz.length;
-  const answered = Object.keys(run.quiz).length;
-  return `
-    <span class="tag tag-yellow">8 · Evaluación · necesitas 70% para aprobar</span>
-    ${lesson.quiz.map((q, i) => `
-      <div class="exercise">
-        <b>${i + 1}. ${esc(q.q)}</b>
-        <div class="options">
-          ${q.options.map((opt, j) => `
-            <button class="opt ${run.quiz[i] === j ? 'picked' : ''}" data-quiz="${i}" data-idx="${j}">${esc(opt)}</button>`).join('')}
-        </div>
-      </div>`).join('')}
-    <button class="btn btn-primary wide" data-submit ${answered < total ? 'disabled' : ''}>
-      Enviar evaluación (${answered}/${total} respondidas)
-    </button>`;
-}
+function renderMemGame(){
+if(!mem)initMemory();
+if(mem.matched.length*2>=mem.cards.length){
+return'<div class="kidsbg"><div class="wrap"><div class="card" style="text-align:center"><div class="emoji">🎉</div><h2>¡Todas las parejas!</h2><p style="color:#6b6390">Ganaste estrellas por cada pareja correcta.</p><button class="btn full" data-a="khome" style="margin-top:12px">Volver</button></div></div></div>';}
+return'<div class="kidsbg"><div class="topbar"><button class="btn ghost" data-a="khome" style="padding:6px 12px;font-size:12px">←</button><b>🃏 Memoria</b><span class="stars">⭐ '+S.stars+'</span></div>'
++'<div class="wrap"><p class="tag" style="text-align:center">Une cada palabra con su imagen</p>'
++'<div class="grid" style="margin:12px 0;grid-template-columns:repeat(3,1fr)">'
++mem.cards.map(function(c){var show=mem.flipped.indexOf(c.id)>=0||mem.matched.indexOf(c.pair)>=0;
+return'<button data-a="mem" data-id="'+c.id+'" style="aspect-ratio:1;border-radius:16px;font-size:28px;font-weight:900;display:flex;align-items:center;justify-content:center;'+(show?'background:#fff;border:2px solid var(--m);color:var(--d)':'background:linear-gradient(135deg,var(--m),var(--v));color:#fff')+'">'+(show?c.t:"?")+'</button>';}).join("")+'</div></div></div>';}
 
-function resultHtml(lesson) {
-  const r = run.result;
-  const pass = r.score >= 70;
-  const hwDone = db.progress.homeworkDone.includes(lesson.id);
-  return `
-    <span class="tag tag-blue">9 · Retroalimentación</span>
-    <div class="score ${pass ? 'pass' : 'fail'}">
-      <div class="pct">${r.score}%</div>
-      <div>${pass ? '¡Clase aprobada! Ganaste 50 puntos la primera vez.' : 'Aún no llegas al 70%. Repasa las explicaciones y vuelve a intentarlo.'}</div>
-    </div>
-    ${lesson.quiz.map((q, i) => {
-      const chosen = run.quiz[i];
-      const ok = chosen === q.correct;
-      return `
-        <div class="fb ${ok ? 'ok' : 'bad'}">
-          <b>${esc(q.q)}</b>
-          <div>Tu respuesta: ${esc(q.options[chosen] ?? '—')} ${ok ? '✓' : `✗ · Correcta: ${esc(q.options[q.correct])}`}</div>
-          <small class="muted">${esc(q.explain)}</small>
-        </div>`;
-    }).join('')}
-    <div class="homework">
-      <b>Tarea:</b> ${esc(lesson.homework)}
-      <div style="margin-top:10px">
-        ${!pass ? '' : hwDone
-          ? '<span class="okText">✓ Tarea registrada</span>'
-          : `<button class="btn btn-small btn-primary" data-homework="${lesson.id}">Marcar como hecha (+10 puntos)</button>`}
-      </div>
-    </div>
-    <div class="row" style="margin-top:14px">
-      ${pass ? '' : '<button class="btn btn-primary" data-retry>Reintentar evaluación</button>'}
-      <button class="btn btn-ghost" data-go="academy">Volver a la academia</button>
-    </div>`;
-}
+function renderListenGame(){
+return'<div class="kidsbg"><div class="topbar"><button class="btn ghost" data-a="khome" style="padding:6px 12px;font-size:12px">←</button><b>👂 Escucha</b></div>'
++'<div class="wrap"><div class="card" style="text-align:center"><div class="emoji">👂</div><h2>Escucha y elige</h2><p>Toca 🔊 y elige la imagen correcta.</p><button class="btn" data-a="khome" style="margin-top:12px">Volver</button></div></div></div>';}
 
-function weekStrip(plan) {
-  const start = startOfWeek(new Date());
-  const today = todayStr();
-  return `
-    <div class="week">
-      ${Array.from({ length: 7 }, (_, i) => {
-        const d = addDays(start, i);
-        const iso = isoDate(d);
-        const session = plan.find((x) => isoDate(x.date) === iso);
-        const done = session && db.progress.completed[session.lesson.id];
-        return `
-          <div class="day ${iso === today ? 'today' : ''}">
-            <small>${WEEK[i]}</small>
-            <b>${d.getDate()}</b>
-            ${session ? `<span class="dot ${done ? 'done' : ''}"></span>` : ''}
-          </div>`;
-      }).join('')}
-    </div>`;
-}
+function renderSpellGame(){
+return'<div class="kidsbg"><div class="topbar"><button class="btn ghost" data-a="khome" style="padding:6px 12px;font-size:12px">←</button><b>✏️ Palabra</b></div>'
++'<div class="wrap"><div class="card" style="text-align:center"><div class="emoji">✏️</div><h2>Completa la palabra</h2><p>¿Qué letra falta?</p><button class="btn" data-a="khome" style="margin-top:12px">Volver</button></div></div></div>';}
 
-function pendingTasksHtml() {
-  const pr = db.progress;
-  const pending = LESSONS.filter((l) => pr.completed[l.id] && !pr.homeworkDone.includes(l.id));
-  if (pending.length === 0) return '';
-  return `
-    <h2>Tareas pendientes</h2>
-    ${pending.map((l) => `
-      <article class="card cal-item">
-        <div class="grow">
-          <b>${esc(l.title)}</b>
-          <span class="muted-block">${esc(l.homework)}</span>
-        </div>
-        <button class="btn btn-primary btn-small" data-homework="${l.id}">Hecha (+10)</button>
-      </article>`).join('')}`;
-}
+function renderKidsParent(){
+var catCount=Object.keys(S.catsDone).length;
+return'<div class="kidsbg"><div class="topbar"><button class="btn ghost" data-a="khome" style="padding:6px 12px;font-size:12px">←</button><b>🔐 Panel de Padres</b></div>'
++'<div class="wrap"><div class="card">'
++(parentOK?'<h3>Resumen de '+esc(S.name||"tu hijo")+'</h3><p><b>⭐ Estrellas:</b> '+S.stars+'</p><p><b>📚 Categorías:</b> '+catCount+'/'+KCATS.length+'</p><p><b>🎮 Puntos adulto:</b> '+S.points+'</p><p class="tag">Supervisión avanzada (límites de tiempo, múltiples perfiles) llega en la siguiente versión.</p>'
+:'<h3>Ingresa PIN</h3><form id="pin"><input id="pi" type="password" maxlength="4" placeholder="PIN (4 dígitos)" autocomplete="off"><button class="btn full" type="submit" style="margin-top:10px">Desbloquear</button></form><p class="tag" style="margin-top:8px">PIN por defecto: <b>1234</b></p>')
++'</div><button class="btn ghost full" data-a="khome" style="margin-top:12px">Volver</button></div></div>';}
 
-function viewCalendar() {
-  const p = db.profile;
-  const plan = buildPlan();
-  const today = todayStr();
-  const pending = plan.find((x) => !db.progress.completed[x.lesson.id]);
-  return `
-    <h1>Mi calendario</h1>
-    <p class="muted">Plan generado según tus días: <b>${esc(p.days.join(', '))}</b> a las <b>${esc(p.time)}</b>.</p>
-    ${weekStrip(plan)}
-    <div class="card soft">
-      ${pending
-        ? `<b>Próxima clase:</b> ${esc(fmtDate(pending.date))} · ${esc(pending.time)} — ${esc(pending.lesson.title)}`
-        : '<b>¡Completaste el plan disponible!</b> Pronto llegarán más clases.'}
-    </div>
-    <h2>Clases programadas</h2>
-    ${plan.map((x) => {
-      const done = db.progress.completed[x.lesson.id];
-      const isToday = isoDate(x.date) === today;
-      return `
-        <article class="card cal-item ${isToday ? 'today' : ''}">
-          <div class="date">
-            <b>${x.date.getDate()}</b>
-            <small>${x.date.toLocaleDateString('es-ES', { month: 'short' })}</small>
-          </div>
-          <div class="grow">
-            <b>${esc(x.lesson.title)}</b>
-            <span class="muted-block">${esc(fmtDate(x.date))} · ${esc(x.time)}${isToday ? ' · HOY' : ''}</span>
-          </div>
-          ${done
-            ? '<span class="badge-ok">Completada</span>'
-            : `<button class="btn btn-primary btn-small" data-open="${x.lesson.id}">Abrir</button>`}
-        </article>`;
-    }).join('')}
-    ${pendingTasksHtml()}`;
-}
+function navAdult(){
+var items=[["home","🏠","Inicio"],["cal","📅","Calendario"],["game","🎮","Juegos"],["prog","📊","Progreso"],["profile","👤","Perfil"]];
+return'<div class="nav"><div class="nav-in">'+items.map(function(it){return'<button data-a="nav" data-v="'+it[0]+'" class="'+(view===it[0]?"act":"")+'"><span class="ic">'+it[1]+'</span>'+it[2]+'</button>';}).join("")+'</div></div>';}
 
-function viewProgress() {
-  const pr = db.progress;
-  return `
-    <h1>Mi progreso</h1>
-    <div class="stats">
-      <div class="stat"><small>Puntos</small><b>${pr.points}</b></div>
-      <div class="stat"><small>Clases aprobadas</small><b>${doneCount()}/${LESSONS.length}</b></div>
-      <div class="stat"><small>Racha</small><b>${pr.streak} día(s)</b></div>
-      <div class="stat"><small>Tareas hechas</small><b>${pr.homeworkDone.length}</b></div>
-    </div>
-    <h2>Calificaciones por clase</h2>
-    <div class="card">
-      ${LESSONS.map((l) => {
-        const r = pr.completed[l.id];
-        const score = r ? r.score : 0;
-        return `
-          <div class="bar-row">
-            <span>${esc(l.title)}</span>
-            <div class="bar"><i style="width:${score}%"></i></div>
-            <b>${r ? score + '%' : '—'}</b>
-          </div>`;
-      }).join('')}
-    </div>
-    <h2>Insignias</h2>
-    ${pr.badges.length
-      ? pr.badges.map((b) => `<span class="badge">🏅 ${esc(b)}</span>`).join('')
-      : '<p class="muted">Aprueba tu primera clase (70% o más) para ganar tu primera insignia.</p>'}`;
-}
+function navKids(){
+var items=[["khome","🏠","Inicio"],["kgames","🎮","Juegos"],["kparent","👨‍👩‍👧","Familia"]];
+return'<div class="nav k"><div class="nav-in">'+items.map(function(it){return'<button data-a="knav" data-v="'+it[0]+'" class="'+(kTab===it[0]?"act":"")+'"><span class="ic">'+it[1]+'</span>'+it[2]+'</button>';}).join("")+'</div></div>';}
 
-function viewProfile() {
-  const p = db.profile;
-  return `
-    <h1>Mi perfil</h1>
-    <div class="card profile">
-      <div class="avatar big">${esc(p.name.charAt(0).toUpperCase())}</div>
-      <div>
-        <h2 style="margin:0">${esc(p.name)}</h2>
-        <span class="muted-block">Adulto · edad declarada de 18+ (sin verificación oficial en la demo)</span>
-      </div>
-    </div>
-    <div class="card">
-      <p><b>Idioma:</b> Inglés · nivel A1</p>
-      <p><b>Objetivo:</b> ${esc(p.goal)}</p>
-      <p><b>Plan:</b> ${esc(p.days.join(', '))} a las ${esc(p.time)}</p>
-      <p class="muted small"><b>Dónde se guarda:</b> solo en este navegador. Si borras los datos del navegador, se pierden.</p>
-    </div>
-    <button class="btn btn-danger wide" data-reset>Borrar mi perfil y empezar de nuevo</button>`;
-}
+function render(){
+var html="",showNav=false,isKids=false;
+switch(view){
+case "hero":html=renderHero();break;
+case "reg":html=renderRegister();break;
+case "home":html=renderAdultHome();showNav=true;break;
+case "les":html=renderLesson();break;
+case "game":html=renderGame();showNav=true;break;
+case "cal":html=renderCalendar();showNav=true;break;
+case "prog":html=renderProgress();showNav=true;break;
+case "profile":html=renderProfile();showNav=true;break;
+case "khome":html=renderKidsHome();isKids=true;break;
+case "kcat":html=renderKidsCategory();isKids=true;break;
+case "kgames":html=renderKidsGame();isKids=true;break;
+case "kparent":html=renderKidsParent();isKids=true;break;
+default:html=renderHero();}
+if(showNav)html+=navAdult();
+if(isKids&&kTab)html+=navKids();
+document.getElementById("app").innerHTML=html;window.scrollTo(0,0);}
 
-function render() {
-  if (!db.profile && screen !== 'welcome' && screen !== 'register') screen = 'welcome';
-  if (screen === 'lesson' && !run) screen = 'academy';
-  const views = {
-    welcome: () => viewWelcome(),
-    register: () => viewRegister(),
-    home: () => shell(viewHome(), 'home'),
-    academy: () => shell(viewAcademy(), 'academy'),
-    lesson: () => shell(viewLesson(), 'academy'),
-    calendar: () => shell(viewCalendar(), 'calendar'),
-    progress: () => shell(viewProgress(), 'progress'),
-    profile: () => shell(viewProfile(), 'profile')
-  };
-  app.innerHTML = (views[screen] || views.welcome)();
-}
+function finishLesson(){
+var x=LESSONS[les.i];
+var correct=les.ans.quiz.filter(function(a,i){return a===x.quiz[i].c}).length;
+var score=Math.round(correct/x.quiz.length*100);
+var pass=score>=75;var earn=0;
+if(pass){
+if(S.done[les.i]==null){earn=50+(score===100?20:0);S.points+=earn}
+S.done[les.i]=Math.max(S.done[les.i]||0,score);
+var today=new Date().toISOString().slice(0,10);
+if(S.lastDate!==today){var y=new Date();y.setDate(y.getDate()-1);S.streak=(S.lastDate===y.toISOString().slice(0,10))?S.streak+1:1;S.lastDate=today}
+save();}
+les.res={score:score,pass:pass,earn:earn};}
 
-/* ===== Acciones ===== */
-function handleRegister(form) {
-  const fd = new FormData(form);
-  const name = String(fd.get('name') || '').trim();
-  const birth = String(fd.get('birth') || '');
-  const goal = String(fd.get('goal') || '').trim();
-  const time = String(fd.get('time') || '');
-  const days = fd.getAll('days').map(String);
-  draft = { name, birth, goal, time, days };
-
-  const fail = (text) => {
-    flashMsg = { type: 'error', text };
-    render();
-  };
-  if (name.length < 2) return fail('Escribe tu nombre (mínimo 2 letras).');
-  if (!birth) return fail('Indica tu fecha de nacimiento.');
-  if (!(ageFrom(birth) >= 18)) {
-    return fail('TRIVOZ Adultos es para mayores de 18 años. Las cuentas para niños llegarán en una etapa posterior.');
-  }
-  if (days.length === 0) return fail('Elige al menos un día de estudio.');
-  if (!time) return fail('Elige una hora de estudio.');
-
-  db.profile = {
-    name,
-    birth,
-    goal: goal || 'Aprender inglés desde cero',
-    lang: 'en',
-    level: 'A1',
-    days,
-    time,
-    createdAt: new Date().toISOString()
-  };
-  draft = null;
-  saveDb();
-  screen = 'home';
-  flashMsg = { type: 'success', text: `¡Qué bien que estés aquí, ${name}! Tu plan de inglés A1 está listo.` };
-  render();
-}
-
-function submitQuiz() {
-  const lesson = currentLesson();
-  const total = lesson.quiz.length;
-  const correct = lesson.quiz.filter((q, i) => run.quiz[i] === q.correct).length;
-  const score = Math.round((correct / total) * 100);
-  run.result = { score, correct, total };
-  if (score >= 70) recordPass(lesson, score);
-  run.step = 8;
-  render();
-}
-
-/* ===== Eventos (delegación) ===== */
-app.addEventListener('click', (e) => {
-  const btn = e.target.closest('button');
-  if (!btn || btn.disabled) return;
-  flashMsg = null;
-  const d = btn.dataset;
-
-  if (d.go !== undefined) return go(d.go);
-  if (d.open !== undefined) return startLesson(d.open);
-  if (d.step !== undefined) { run.step = Number(d.step); return render(); }
-  if (d.prev !== undefined) { run.step = Math.max(0, run.step - 1); return render(); }
-  if (d.next !== undefined) { run.step = Math.min(7, run.step + 1); return render(); }
-  if (d.speak !== undefined) return speak(d.speak);
-  if (d.ex !== undefined) { run.exercises[d.ex] = Number(d.idx); return render(); }
-  if (d.reply !== undefined) { run.convo = Number(d.reply); return render(); }
-  if (d.quiz !== undefined) { run.quiz[d.quiz] = Number(d.idx); return render(); }
-  if (d.submit !== undefined) return submitQuiz();
-  if (d.retry !== undefined) { run.quiz = {}; run.result = null; run.step = 7; return render(); }
-  if (d.homework !== undefined) return completeHomework(d.homework);
-  if (d.reset !== undefined) return resetDemo();
+document.addEventListener("click",function(e){
+var b=e.target.closest("[data-a]");if(!b||b.disabled)return;var a=b.dataset.a;
+if(a==="say"){say(b.dataset.t);return}
+if(a==="hero"){view="hero";render();return}
+if(a==="go-reg"){view="reg";render();return}
+if(a==="go-home"){view="home";render();return}
+if(a==="home"){view="home";render();return}
+if(a==="exp-a"){view=S.name?"home":"reg";render();return}
+if(a==="exp-k"){view="khome";kTab="khome";render();return}
+if(a==="open-les"){var idx=+b.dataset.i;les={i:idx,step:0,ans:{prac:[null,null],conv:[null],quiz:[null,null,null,null]},res:null};view="les";render();return}
+if(a==="pick"){var g=b.dataset.g,qi=+b.dataset.i,oi=+b.dataset.o;if(les.ans[g][qi]===null){les.ans[g][qi]=oi;render()}return}
+if(a==="step"){les.step+=+b.dataset.v;if(les.step<0)les.step=0;render();return}
+if(a==="finish"){finishLesson();render();return}
+if(a==="nav"){var v=b.dataset.v;if(v==="game")initGame();view=v;render();return}
+if(a==="start-game"){initGame();view="game";render();return}
+if(a==="gpick"){var oi=+b.dataset.o,q=game.rounds[game.idx];
+if(q.options[oi].en===q.answer){game.score++;S.points+=10;save();game.msg="✅ ¡Correcto! +10 pts";say(q.answer)}
+else{game.msg='❌ La respuesta era: "'+q.answer+'"'}
+setTimeout(function(){game.msg="";game.idx++;if(game.idx>=game.rounds.length)game.done=true;render()},900);render();return}
+if(a==="reset"){if(confirm("¿Borrar todos tus datos de TRIVOZ?")){S=defaultState();save();view="hero";render()}return}
+if(a==="khome"){view="khome";kTab="khome";kCatId=null;kGameType=null;mem=null;render();return}
+if(a==="knav"){var kv=b.dataset.v;if(kv==="kgames"){kGameType="mem";initMemory()}if(kv==="kparent")parentOK=false;view=kv;kTab=kv;render();return}
+if(a==="kcat"){kCatId=b.dataset.id;view="kcat";render();return}
+if(a==="kgm"){kGameType=b.dataset.g;if(kGameType==="mem")initMemory();view="kgames";render();return}
+if(a==="kpick"){var cid=b.dataset.c,ki=+b.dataset.i,ko=+b.dataset.o;var cat=KCATS.find(function(x){return x.id===cid});
+if(ko===cat.quiz[ki].c){S.stars++;save();toast("✅ ¡Correcto! +1⭐");say("Great job!")}else{toast("Intenta otra vez 👀")}return}
+if(a==="mem"){var cid=b.dataset.id;if(!mem)return;if(mem.flipped.indexOf(cid)>=0)return;if(mem.matched.length*2>=mem.cards.length)return;
+var card=mem.cards.find(function(c){return c.id===cid});if(card.kind==="word")say(card.text);
+mem.flipped.push(cid);
+if(mem.flipped.length===2){var c1=mem.cards.find(function(c){return c.id===mem.flipped[0]});var c2=mem.cards.find(function(c){return c.id===mem.flipped[1]});
+if(c1.pair===c2.pair){mem.matched.push(c1.pair);mem.flipped=[];S.stars++;save();say("Great job! "+c1.pair)}
+else{setTimeout(function(){mem.flipped=[];render()},700)}}
+render();return}
+if(a==="kparent"){view="kparent";kTab="kparent";parentOK=false;render();return}
 });
 
-app.addEventListener('submit', (e) => {
-  e.preventDefault();
-  if (e.target.id === 'registerForm') handleRegister(e.target);
+document.addEventListener("submit",function(e){
+if(e.target.id==="rf"){e.preventDefault();var n=(document.getElementById("nm").value||"").trim();
+if(n.length<2){toast("Escribe tu nombre");return}S.name=n;save();view="home";render();return}
+if(e.target.id==="pin"){e.preventDefault();var p=document.getElementById("pi").value;
+if(p===(S.pin||"1234")){parentOK=true;toast("✅ Panel desbloqueado");render()}else{toast("PIN incorrecto")}return}
 });
 
-/* ===== Inicio ===== */
 render();
 </script>
 </body>
 </html>
+```
+
+---
+
+## Ahora haz esto:
+
+1. **Copia TODO** desde `<!DOCTYPE html>` hasta `</html>`
+2. En GitHub → **Add file** → **Create new file**
+3. Nombre: **`index.html`**
+4. **Ctrl+V** → pegar
+5. **Commit changes** (verde)
+
+Cuando lo abras en tu celular verás la pantalla morada con **"🧒 Kids"** para entrar a TRIVOZ Kids.
